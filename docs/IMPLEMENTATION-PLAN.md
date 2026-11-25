@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status: **awaiting approval** · Nothing below has been started. No theme code exists yet.
+Status: Stages 0, B, C, D, E and F executed 2026-11-25 in a lab environment; see docs/ACCEPTANCE-REPORT.md for remaining blockers.
 
 ## Stage 0 — Setup (on approval)
 - [ ] `git init`, baseline commit of docs + untouched `design-reference/` (needs your OK to commit).

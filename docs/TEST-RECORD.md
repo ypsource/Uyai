@@ -94,3 +94,13 @@ Edited the Announcement template part through the REST API (the same save path t
 | Requests on home | 40 (CSS 11 files ≈216 KB, JS 15 files ≈214 KB, images ≈300 KB, fonts ≈307 KB) |
 | Fixed | First slide now `fetchpriority=high`; slides 2–3 lazy; two above-the-fold fonts preloaded |
 Notes: most CSS/JS is WordPress and WooCommerce core. Theme-owned CSS is three small files; theme JS is one 5 KB file loaded only with the slider. Fonts are the heaviest theme asset (Newsreader with optical-size axis, normal 132 KB + italic 147 KB); dropping the optical-size axis or the italic would save 80–150 KB at a small fidelity cost (decision pending). Lighthouse and field Web Vitals were **not** measured.
+
+## Stage F: package verification (2026-11-25)
+| Check | Result |
+| --- | --- |
+| `dist/uyai-0.1.1.zip` built: 57 files, forward-slash paths, no dev/map/log files, `testzip` OK | Pass |
+| Installed from the ZIP into a fresh WordPress (latest, PHP 8.3) with WooCommerce 11.3.1 via a blueprint; theme activated | Pass |
+| On that clean site: 12 patterns registered; 15 theme templates and 3 parts parse with no invalid/missing blocks; fonts registered | Pass |
+| Clean site front end: `/` 200, `/shop/` 200, `/cart/` 200, `/my-account/` 200, `/nope/` 404, `/checkout/` 302 (empty-cart redirect by WooCommerce) | Pass |
+| Debug log on clean site | Only WooCommerce translation-timing and cron notices; none from the theme |
+Same limits as before: Playground lab environment, no PHP lint/PHPCS, no extensions.

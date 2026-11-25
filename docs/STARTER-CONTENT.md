@@ -1,0 +1,12 @@
+# Starter content (optional, no code)
+
+Nothing is imported automatically. Activating the theme never changes your content, products, orders or settings. Do these steps only if you want the demo layout.
+
+1. **Install and activate** the theme: Appearance > Themes > Add New > Upload Theme > `uyai-0.1.1.zip`. Install and activate WooCommerce first if you sell products.
+2. **Products (optional):** WooCommerce > Products > Import > choose `starter/products.csv`. The importer matches existing products by SKU, so re-running updates instead of duplicating. Add product images in the product editor (upload your own high-resolution photos; the design images are in the theme's `assets/images` folder).
+3. **Homepage:** Pages > Add New > title "Home". In the sidebar set Template to **Page without title**. In the editor click "+" > Patterns > "UYAI: Hero" > **Homepage (full composition)**. Publish.
+4. **Show it first:** Settings > Reading > "A static page" > Homepage: Home. WooCommerce sets the Shop page automatically.
+5. **Logo:** Appearance > Editor > Patterns > Template parts > Header > click the logo block > upload your logo. Do the same in the Footer.
+6. **Menus:** edit the Navigation blocks in the Header and Footer parts; replace the sample links with your pages and categories (Wigs, Extensions, Essentials, About, Contact, legal pages).
+7. **Trending / Curated sections:** Trending shows best sellers. Curated shows featured products: star products in WooCommerce > Products.
+8. **Pages to create:** About ("The Maison"), Contact (use the "Contact details" pattern plus your form plugin), Terms & Conditions, Privacy Policy, Returns. The footer links expect the slugs `about`, `contact`, `terms-and-conditions`, `privacy-policy`, `returns`.

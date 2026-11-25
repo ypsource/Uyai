@@ -1,0 +1,31 @@
+# Acceptance report (Stage F)
+
+Package: `dist/uyai-0.1.1.zip` (57 files, ~1.0 MB, SHA-256 `9773897937df40f3cde1ccf7609e36213938fcdaeca94b9fb789141fa1d94552`; rebuild with `python dev/tools/package.py`, the checksum changes if any file changes).
+
+Verdict: **release candidate, not signed off.** The theme installs and runs, but several required checks could not be run in this environment. They are listed as blockers below rather than treated as passed.
+
+## Acceptance criteria (docs/HANDOFF.md section 10)
+| Criterion | Status | Evidence / gap |
+| --- | --- | --- |
+| Faithfully reproduces the approved design | **Partly verified** | Measured values match the design source (spacing, type, header height, content width, hero). Not compared pixel-for-pixel against the reference (render was blocked). Known deviations: contrast tokens, price reveal on fine pointers only, account/cart header text (see KNOWN-LIMITATIONS) |
+| WordPress manages content, WooCommerce manages commerce | Met | Theme holds no business data; products/orders/pages live in core/WooCommerce |
+| Non-technical admin can operate and customise | **Partly verified** | All sections are native blocks/patterns/template parts; a template-part edit via the REST path used by the Site Editor worked and reverted. No human walkthrough of the editor UI |
+| Third-party extensions integrate through supported mechanisms | Not verified | Only WooCommerce core was tested; no extension compatibility run |
+| No unnecessary bloat; data survives theme change | **Partly verified** | No third-party requests, no JS libraries, one 5 KB script. Theme-switch data survival was not exercised (activation request did not switch) |
+| Security and quality checks executed; critical journeys tested | **Partly** | ESLint, stylelint, axe, manual security grep done. **PHP lint, PHPCS/WPCS, Theme Check, Plugin Check not run** (no PHP CLI). Guest checkout with cash-on-delivery passed; other journeys untested |
+| Installs on a clean supported WordPress | Met (one environment) | ZIP uploaded into a fresh WordPress 7.x + WooCommerce 11.3.1 + PHP 8.3 (Playground): activates, 12 patterns, 15 templates and 3 parts all valid, home/shop/cart/account 200, 404 correct, no theme notices in debug log |
+| Known limitations documented; ZIP verified | Met | `docs/KNOWN-LIMITATIONS.md`; ZIP integrity tested and installed |
+| No production deployment | Respected | Nothing deployed |
+
+## Blockers / required before launch
+1. Run PHP lint, WPCS/PHPCS, Theme Check and Plugin Check on a machine with PHP.
+2. Install and test on a real PHP/MySQL host (not Playground), including the payment gateway(s) you will use in their sandbox modes.
+3. Supply high-resolution images and confirm image rights (design images are 300 px to 400 px wide).
+4. Keyboard and screen-reader pass; Lighthouse and field Web Vitals on a production-like host.
+5. Test the extensions you actually need (see COMPATIBILITY.md) and registration, lost-password, coupon and error flows.
+6. Pixel comparison against the reference at desktop/tablet/mobile.
+7. Decisions: font weight trade-off, header text ("Account"/"Bag"), wishlist, newsletter.
+
+## Deliverables present
+Theme ZIP and source (`theme/uyai`), preserved design source (`design-reference/`), architecture and decision log, Stage A audit, implementation plan, test record, compatibility matrix, known limitations, administrator guide, starter-content guide and products CSV, developer notes, deployment/rollback guide, dependency and licence inventory, changelog.
+Not produced: separate WooCommerce store-management guide beyond ADMIN-GUIDE; migration/redirect map (new site, no legacy URLs); a standalone security/performance assessment beyond TEST-RECORD.

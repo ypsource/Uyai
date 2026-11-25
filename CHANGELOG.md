@@ -18,3 +18,7 @@
 - Fixed: content width now 1368px (design content box) so header, grids, hero and footer align on wide screens.
 - Fixed: footer layout, My Account grid layout, announcement landmark, unique search landmarks, password-toggle target size.
 - Added: first hero image `fetchpriority=high` and lazy later slides; preload of above-the-fold fonts.
+
+## 0.1.1 — release candidate
+- Added: `readme.txt`, `screenshot.png`, packaging script, starter products CSV, deployment/developer/licence/starter-content/acceptance docs. Theme declares "Tested up to 7.1".
+- ZIP installed and verified on a clean WordPress + WooCommerce lab site. See `docs/ACCEPTANCE-REPORT.md` for outstanding blockers.

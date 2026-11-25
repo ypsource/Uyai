@@ -1,0 +1,21 @@
+=== UYAI ===
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 0.1.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A lightweight native block theme with first-class WooCommerce support. Presentation only: all content and commerce data live in WordPress and WooCommerce, so nothing is lost when the theme changes.
+
+== Description ==
+Block theme (Site Editor, theme.json) with reusable patterns: hero slider, product showcases, editorial, promo banner, testimonials, FAQ, journal, contact and call to action. WooCommerce templates and styles for shop, product, cart, checkout and account. No page builder, no jQuery of its own, no external requests.
+
+== Resources ==
+* Newsreader font, SIL Open Font License 1.1 (assets/fonts/LICENSE-Newsreader.txt)
+* Hanken Grotesk font, SIL Open Font License 1.1 (assets/fonts/LICENSE-HankenGrotesk.txt)
+* Demo images in assets/images are from the design prototype. Their usage rights must be confirmed by the site owner before launch; replace them with your own media.
+
+== Changelog ==
+= 0.1.1 =
+Initial release candidate. See CHANGELOG.md in the project repository.
