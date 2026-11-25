@@ -6,7 +6,10 @@
  * Keywords: story, about, maison, brand, media text
  * Viewport Width: 1440
  * Inserter: true
+ *
+ * @package uyai
  */
+
 ?>
 <!-- wp:media-text {"align":"full","mediaType":"image","isStackedOnMobile":false,"className":"alignfull is-stacked-on-mobile is-image-fill-element has-background uyai-fill-media","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"backgroundColor":"sand"} -->
 <div class="wp-block-media-text alignfull is-stacked-on-mobile is-image-fill-element has-background uyai-fill-media has-sand-background-color" style="padding-top:0;padding-bottom:0"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/portrait-salon.webp' ) ); ?>" alt="<?php echo esc_attr__( 'A stylist finishing a UYAI piece', 'uyai' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:paragraph {"className":"is-style-uyai-eyebrow","textColor":"muted","fontSize":"eyebrow"} -->

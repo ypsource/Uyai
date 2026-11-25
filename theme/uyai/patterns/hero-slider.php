@@ -6,7 +6,10 @@
  * Keywords: hero, slider, banner, carousel
  * Viewport Width: 1440
  * Inserter: true
+ *
+ * @package uyai
  */
+
 ?>
 <!-- wp:group {"align":"full","className":"is-style-uyai-hero-slider","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull is-style-uyai-hero-slider"><!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/hero-1.webp' ) ); ?>","focalPoint":{"x":0.5,"y":0.3},"gradient":"hero-shade","contentPosition":"bottom left","className":"is-light","layout":{"type":"constrained"}} -->

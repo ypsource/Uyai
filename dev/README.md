@@ -10,3 +10,10 @@ Block markup: edit `dev/src/**` (templates, parts, patterns), run `node dev/tool
 Note: patterns are cached per theme version; WP_DEBUG (set in the blueprint) disables the cache.
 
 Known tooling quirk: re-serialising `parts/footer.html` through Gutenberg drops the footer group's `"layout":{"type":"constrained"}`. After running the normaliser, confirm the first line of `theme/uyai/parts/footer.html` still has it (the theme file is the source of truth).
+
+## Lint and checks
+PHP: install PHP 8.3 (e.g. `winget install PHP.PHP.NTS.8.3`), then Composer, then `composer require --dev wp-coding-standards/wpcs phpcompatibility/phpcompatibility-wp dealerdirect/phpcodesniffer-composer-installer` in a scratch folder (not the theme).
+Run from the repo root: `phpcs --standard=phpcs.xml.dist`, plus `php -l` on every `theme/uyai/**/*.php`.
+Theme Check: install the wordpress.org "Theme Check" plugin on the local site, Appearance > Theme Check > UYAI.
+Note: Plugin Check applies to plugins, not themes.
+Keep theme files LF-terminated (WPCS rejects CRLF); `.gitattributes` enforces this on commit.

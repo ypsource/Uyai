@@ -6,7 +6,10 @@
  * Keywords: cta, call to action, button, newsletter, signup
  * Viewport Width: 1440
  * Inserter: true
+ *
+ * @package uyai
  */
+
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"24px"},"border":{"top":{"color":"var:preset|color|line","width":"1px"}}},"layout":{"type":"constrained","contentSize":"640px"}} -->
 <div class="wp-block-group alignfull" style="border-top-color:var(--wp--preset--color--line);border-top-width:1px;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"fontSize":"heading-3"} -->

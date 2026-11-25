@@ -80,6 +80,7 @@ function uyai_maybe_enqueue_slider( $content, $block ) {
 					'next'     => __( 'Next slide', 'uyai' ),
 					'pause'    => __( 'Pause slideshow', 'uyai' ),
 					'play'     => __( 'Play slideshow', 'uyai' ),
+					/* translators: %d: slide number. */
 					'goTo'     => __( 'Go to slide %d', 'uyai' ),
 					'region'   => __( 'Featured collections', 'uyai' ),
 				),
@@ -94,13 +95,33 @@ add_filter( 'render_block_core/group', 'uyai_maybe_enqueue_slider', 10, 2 );
  * Block styles (selectable in the editor's Styles panel; no code needed by editors).
  */
 function uyai_register_block_styles() {
-	register_block_style( 'core/group', array( 'name' => 'uyai-hero-slider', 'label' => __( 'Hero slider', 'uyai' ) ) );
-	register_block_style( 'core/group', array( 'name' => 'uyai-sticky-header', 'label' => __( 'Sticky header bar', 'uyai' ) ) );
-	register_block_style( 'core/paragraph', array( 'name' => 'uyai-eyebrow', 'label' => __( 'Eyebrow', 'uyai' ) ) );
-	register_block_style( 'core/button', array( 'name' => 'uyai-light', 'label' => __( 'Light (for dark backgrounds)', 'uyai' ) ) );
-	register_block_style( 'core/button', array( 'name' => 'uyai-outline-light', 'label' => __( 'Outline light', 'uyai' ) ) );
-	register_block_style( 'core/button', array( 'name' => 'uyai-link', 'label' => __( 'Underlined link', 'uyai' ) ) );
-	register_block_style( 'core/columns', array( 'name' => 'uyai-edit', 'label' => __( 'Editorial trio', 'uyai' ) ) );
+	$styles = array(
+		'core/group'     => array(
+			'uyai-hero-slider' => __( 'Hero slider', 'uyai' ),
+		),
+		'core/paragraph' => array(
+			'uyai-eyebrow' => __( 'Eyebrow', 'uyai' ),
+		),
+		'core/button'    => array(
+			'uyai-light'         => __( 'Light (for dark backgrounds)', 'uyai' ),
+			'uyai-outline-light' => __( 'Outline light', 'uyai' ),
+			'uyai-link'          => __( 'Underlined link', 'uyai' ),
+		),
+		'core/columns'   => array(
+			'uyai-edit' => __( 'Editorial trio', 'uyai' ),
+		),
+	);
+	foreach ( $styles as $block => $variants ) {
+		foreach ( $variants as $name => $label ) {
+			register_block_style(
+				$block,
+				array(
+					'name'  => $name,
+					'label' => $label,
+				)
+			);
+		}
+	}
 }
 add_action( 'init', 'uyai_register_block_styles' );
 
@@ -109,12 +130,12 @@ add_action( 'init', 'uyai_register_block_styles' );
  */
 function uyai_register_pattern_categories() {
 	$cats = array(
-		'uyai-hero'       => __( 'UYAI: Hero', 'uyai' ),
-		'uyai-products'   => __( 'UYAI: Products & collections', 'uyai' ),
-		'uyai-editorial'  => __( 'UYAI: Editorial & story', 'uyai' ),
-		'uyai-promo'      => __( 'UYAI: Promotions & banners', 'uyai' ),
-		'uyai-trust'      => __( 'UYAI: Testimonials & FAQs', 'uyai' ),
-		'uyai-engage'     => __( 'UYAI: Newsletter, contact & CTA', 'uyai' ),
+		'uyai-hero'      => __( 'UYAI: Hero', 'uyai' ),
+		'uyai-products'  => __( 'UYAI: Products & collections', 'uyai' ),
+		'uyai-editorial' => __( 'UYAI: Editorial & story', 'uyai' ),
+		'uyai-promo'     => __( 'UYAI: Promotions & banners', 'uyai' ),
+		'uyai-trust'     => __( 'UYAI: Testimonials & FAQs', 'uyai' ),
+		'uyai-engage'    => __( 'UYAI: Newsletter, contact & CTA', 'uyai' ),
 	);
 	foreach ( $cats as $slug => $label ) {
 		register_block_pattern_category( $slug, array( 'label' => $label ) );
@@ -133,7 +154,12 @@ add_action( 'init', 'uyai_register_pattern_categories' );
 function uyai_prioritise_hero_images( $html ) {
 	$processor = new WP_HTML_Tag_Processor( $html );
 	$first     = true;
-	while ( $processor->next_tag( array( 'tag_name' => 'img', 'class_name' => 'wp-block-cover__image-background' ) ) ) {
+	while ( $processor->next_tag(
+		array(
+			'tag_name'   => 'img',
+			'class_name' => 'wp-block-cover__image-background',
+		)
+	) ) {
 		if ( $first ) {
 			$processor->remove_attribute( 'loading' );
 			$processor->set_attribute( 'fetchpriority', 'high' );
@@ -153,8 +179,7 @@ function uyai_prioritise_hero_images( $html ) {
 function uyai_preload_fonts() {
 	foreach ( array( 'newsreader-latin-opsz-normal.woff2', 'hanken-grotesk-latin-wght-normal.woff2' ) as $font ) {
 		printf(
-			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "
-",
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . PHP_EOL,
 			esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) )
 		);
 	}

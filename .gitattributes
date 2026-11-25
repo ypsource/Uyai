@@ -1,0 +1,7 @@
+* text=auto
+theme/uyai/** text eol=lf
+dev/** text eol=lf
+docs/** text eol=lf
+*.woff2 binary
+*.webp binary
+*.png binary

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="UYAI theme">
+	<description>WordPress coding standards, docs and PHP 7.4+ compatibility for the UYAI theme.</description>
+	<file>theme/uyai</file>
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="uyai"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

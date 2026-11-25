@@ -6,7 +6,10 @@
  * Keywords: home, homepage, landing
  * Viewport Width: 1440
  * Inserter: true
+ *
+ * @package uyai
  */
+
 ?>
 <!-- wp:pattern {"slug":"uyai/hero-slider"} /-->
 

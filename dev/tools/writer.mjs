@@ -40,7 +40,10 @@ function toPattern( raw, content ) {
 		meta.keywords ? ` * Keywords: ${ meta.keywords.join( ', ' ) }` : null,
 		meta.viewportWidth ? ` * Viewport Width: ${ meta.viewportWidth }` : null,
 		' * Inserter: true',
+		' *',
+		' * @package uyai',
 		' */',
+		'',
 		'?>',
 	]
 		.filter( Boolean )

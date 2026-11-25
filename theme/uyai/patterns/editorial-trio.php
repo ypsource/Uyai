@@ -6,7 +6,10 @@
  * Keywords: edit, editorial, promo, portrait, campaign
  * Viewport Width: 1440
  * Inserter: true
+ *
+ * @package uyai
  */
+
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"backgroundColor":"ink","textColor":"base","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-base-color has-ink-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"center","className":"is-style-uyai-edit","style":{"spacing":{"blockGap":{"left":"clamp(32px,4vw,64px)"}}}} -->

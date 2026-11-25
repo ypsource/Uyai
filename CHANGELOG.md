@@ -22,3 +22,7 @@
 ## 0.1.1 — release candidate
 - Added: `readme.txt`, `screenshot.png`, packaging script, starter products CSV, deployment/developer/licence/starter-content/acceptance docs. Theme declares "Tested up to 7.1".
 - ZIP installed and verified on a clean WordPress + WooCommerce lab site. See `docs/ACCEPTANCE-REPORT.md` for outstanding blockers.
+
+## 0.1.1 — lint pass
+- Changed: theme files use LF endings; `functions.php` block-style registration refactored; pattern headers include `@package`; translators comment for slide label; removed an unused block style registration (`uyai-sticky-header`).
+- Added: copyright notice in `style.css`, `phpcs.xml.dist`, `.gitattributes`.

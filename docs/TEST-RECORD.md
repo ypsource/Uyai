@@ -104,3 +104,14 @@ Notes: most CSS/JS is WordPress and WooCommerce core. Theme-owned CSS is three s
 | Clean site front end: `/` 200, `/shop/` 200, `/cart/` 200, `/my-account/` 200, `/nope/` 404, `/checkout/` 302 (empty-cart redirect by WooCommerce) | Pass |
 | Debug log on clean site | Only WooCommerce translation-timing and cron notices; none from the theme |
 Same limits as before: Playground lab environment, no PHP lint/PHPCS, no extensions.
+
+## Code-quality pass (2026-11-25; PHP 8.3.37, PHPCS with WPCS 3.4.1)
+| Check | Result |
+| --- | --- |
+| `php -l` on all 13 theme PHP files | 0 syntax errors |
+| WordPress-Extra + WordPress-Docs + full WordPress ruleset, text domain `uyai` | **0 errors, 0 warnings** after fixes. First run found 35 errors/6 warnings: CRLF line endings, missing translators comment, array formatting, string quoting/concat, pattern file-header format. All fixed (`functions.php` refactored; theme files normalised to LF) |
+| PHPCompatibilityWP for PHP 7.4 and newer | 0 findings |
+| Theme Check plugin (20260901) on the local site, 4,868 tests | Passed; one warning (no copyright notice) fixed, re-run: 0 required, 0 recommended, 0 warnings |
+| Plugin Check | Not applicable (plugins only) |
+| After the refactor: homepage renders, block styles still registered, preload and fetchpriority present | Pass |
+Reproduce with `phpcs --standard=phpcs.xml.dist` (config at repo root). Still outstanding: real PHP/MySQL host, payments, extensions, screen reader, Lighthouse, pixel comparison.
