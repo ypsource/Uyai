@@ -8,3 +8,8 @@
 - Added: block styles (eyebrow, light/outline/link buttons, editorial trio).
 - Changed (approved deviations): muted text and hover colours darkened for WCAG AA; product price reveal limited to fine pointers.
 - Dev tooling (not shipped): `dev/` Playground blueprint, block-markup normaliser, demo seeder.
+
+## 0.1.1-dev — Stages C/D (unreleased)
+- Added: WooCommerce templates (shop/archive, search results, single product, cart, checkout, order confirmation) using the theme header/footer; conditional `woocommerce.css` for buttons, forms, notices, cart/checkout, mini-cart, account, order received.
+- Added: patterns — promo banner, testimonials, FAQ, call to action, journal, contact details. Semantic error/success colours.
+- Fixed: section spacing presets were overridden by WordPress defaults (`defaultSpacingSizes: false`); header child margins; announcement font size; cart product-name style.

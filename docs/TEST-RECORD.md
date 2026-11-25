@@ -29,3 +29,15 @@ Note: the theme header says `Tested up to: 6.8`; update after Stage E on a real 
 
 ## Not yet run (do not assume)
 Visual-diff vs reference screenshots, tablet/320/2560 widths, Lighthouse/CWV, WPCS/Theme Check/plugin-check, keyboard and screen-reader passes, WooCommerce-inactive behaviour, product page/cart/checkout/account templates, extension compatibility, clean-install ZIP test, real PHP/MySQL environment.
+
+## Stage C/D results (2026-11-25, same environment; theme 0.1.1)
+| Test | Result |
+| --- | --- |
+| Computed-style check of homepage vs design-source values at 596px: announcement, header height (73px), hero (560px min), section padding (80px), h2 (38px), fonts | Pass after fixes (spacing preset override, header child margins, announcement 11px) |
+| Reference design was NOT rendered side by side (the local static server for it was blocked); fidelity so far = measured values, not pixel diff | Gap |
+| All 12 patterns and 6 WooCommerce templates parse in the editor with no invalid/missing blocks | Pass |
+| Shop archive, product page (simple), cart with item, checkout form (guest), My Account (logged in, orders tab), empty product search, 404 render in design language, no horizontal overflow | Pass (visual spot check at ~596px) |
+| Add to cart from product page; mini-cart badge updates | Pass |
+| Theme with WooCommerce inactive: home, search, 404 return 200/404, no fatals, WC stylesheet not loaded | Pass |
+| PHP: theme PHP files execute on the site with WP_DEBUG on, no theme notices; `php -l`/PHPCS not run | Partial |
+| Logged-out login/register/lost-password pages, variable product, order-received page, payment failure, out-of-stock, classic cart/checkout shortcodes, coupons, sandbox payment | Not run |

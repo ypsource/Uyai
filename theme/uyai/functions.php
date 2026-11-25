@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UYAI_VERSION', '0.1.0' );
+define( 'UYAI_VERSION', '0.1.1' );
 
 /**
  * Asset version: theme version plus file mtime, so edits bust caches.
@@ -42,6 +42,9 @@ add_action( 'after_setup_theme', 'uyai_setup' );
  */
 function uyai_enqueue_assets() {
 	wp_enqueue_style( 'uyai-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), uyai_asset_ver( 'assets/css/theme.css' ) );
+	if ( class_exists( 'WooCommerce' ) ) {
+		wp_enqueue_style( 'uyai-woocommerce', get_theme_file_uri( 'assets/css/woocommerce.css' ), array( 'uyai-theme' ), uyai_asset_ver( 'assets/css/woocommerce.css' ) );
+	}
 	wp_register_style( 'uyai-hero-slider', get_theme_file_uri( 'assets/css/hero-slider.css' ), array( 'uyai-theme' ), uyai_asset_ver( 'assets/css/hero-slider.css' ) );
 	wp_register_script(
 		'uyai-hero-slider',

@@ -64,7 +64,7 @@ const server = http.createServer( ( req, res ) => {
 		req.on( 'data', ( c ) => ( b += c ) );
 		req.on( 'end', () => {
 			const { file, content } = JSON.parse( b );
-			const raw = fs.readFileSync( path.join( src, file ), 'utf8' );
+			const raw = file.startsWith( 'patterns/' ) ? fs.readFileSync( path.join( src, file ), 'utf8' ) : '';
 			let dest;
 			let text = content;
 			if ( file.startsWith( 'patterns/' ) ) {

@@ -21,6 +21,7 @@
 	margin-inline: auto;
 	padding-block: 14px;
 }
+.uyai-header__inner > * { margin: 0 !important; }
 .uyai-header__utilities {
 	justify-content: flex-end;
 	gap: clamp(18px, 2.2vw, 30px);

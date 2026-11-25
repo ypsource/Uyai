@@ -23,7 +23,9 @@
 				{ "slug": "accent", "name": "Accent (hover)", "color": "#7A5E47" },
 				{ "slug": "light", "name": "Light", "color": "#F7F3EE" },
 				{ "slug": "light-soft", "name": "Light (soft)", "color": "#DDD3C4" },
-				{ "slug": "light-muted", "name": "Light (muted)", "color": "#C9BBA8" }
+				{ "slug": "light-muted", "name": "Light (muted)", "color": "#C9BBA8" },
+				{ "slug": "error", "name": "Error", "color": "#8B2E2E" },
+				{ "slug": "success", "name": "Success", "color": "#3F5B3A" }
 			],
 			"gradients": [
 				{
@@ -89,6 +91,8 @@
 			]
 		},
 		"spacing": {
+			"defaultSpacingSizes": false,
+			"spacingScale": { "steps": 0 },
 			"units": [ "px", "em", "rem", "%", "vw", "vh" ],
 			"spacingSizes": [
 				{ "slug": "20", "name": "XS", "size": "8px" },
