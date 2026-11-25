@@ -1,0 +1,17 @@
+/* Editor-only adjustments: show every slide, stacked, so editors can reach them all. */
+.editor-styles-wrapper .is-style-uyai-hero-slider {
+	display: block;
+	height: auto;
+	padding: 0 !important;
+	background: var(--wp--preset--color--ink);
+}
+.editor-styles-wrapper .is-style-uyai-hero-slider > .wp-block-cover,
+.editor-styles-wrapper .is-style-uyai-hero-slider > .wp-block-cover .wp-block-cover {
+	min-height: 520px;
+	align-items: flex-end;
+	padding-inline: var(--wp--preset--spacing--gutter);
+	padding-bottom: 48px;
+	margin-bottom: 2px;
+}
+.editor-styles-wrapper .is-style-uyai-hero-slider > .wp-block-cover > .wp-block-cover__inner-container { max-width: 620px; }
+.editor-styles-wrapper .uyai-header__inner { display: grid; }

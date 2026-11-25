@@ -1,0 +1,172 @@
+/* UYAI theme: component styles that theme.json cannot express. Tokens come from theme.json. */
+
+/* Sticky header: the template-part wrapper itself must stick (the announcement bar scrolls away). */
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+	z-index: 30;
+}
+.uyai-header {
+	background: rgba(241, 236, 228, 0.95);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+.uyai-header__inner {
+	display: grid !important;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 24px;
+	max-width: 1480px;
+	margin-inline: auto;
+	padding-block: 14px;
+}
+.uyai-header__utilities {
+	justify-content: flex-end;
+	gap: clamp(18px, 2.2vw, 30px);
+	font-size: var(--wp--preset--font-size--label);
+	letter-spacing: var(--wp--custom--letter-spacing--label);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.uyai-header .wp-block-site-logo img { height: clamp(34px, 3.4vw, 44px); width: auto; }
+
+/* Announcement bar */
+.uyai-announcement {
+	text-align: center;
+	font-size: var(--wp--preset--font-size--label);
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+}
+
+/* Header search: text button, expands on click (core behaviour) */
+.uyai-header .wp-block-search__button {
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	min-height: 44px;
+	min-width: 44px;
+	cursor: pointer;
+}
+.uyai-header .wp-block-search__button:hover { background: none; color: var(--wp--preset--color--accent); }
+
+/* Mini-cart: present as the design's text link "Bag" */
+.uyai-header .wc-block-mini-cart__button { padding: 0; min-height: 44px; color: inherit; }
+
+/* Navigation breakpoint: design switches at 1000px (core default is 600px). */
+@media (min-width: 600px) and (max-width: 999.98px) {
+	.uyai-header .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; }
+	.uyai-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none; }
+}
+.uyai-header .wp-block-navigation__responsive-container-open {
+	min-height: 44px;
+	min-width: 44px;
+}
+
+/* Full-screen mobile menu */
+.wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--ink);
+	padding: 14px 24px 40px;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	font-family: var(--wp--preset--font-family--serif);
+	font-weight: 300;
+	font-size: 40px !important; /* beats the preset font-size class on the nav */
+	line-height: 1.1;
+	letter-spacing: 0;
+	text-transform: none;
+	width: 100%;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-size: inherit; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+	width: 100%;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { padding: 12px 0; display: block; }
+
+/* Eyebrow */
+.is-style-uyai-eyebrow,
+.has-eyebrow-style {
+	font-size: var(--wp--preset--font-size--eyebrow);
+	letter-spacing: var(--wp--custom--letter-spacing--eyebrow);
+	text-transform: uppercase;
+	font-weight: 400;
+}
+
+/* Button variations */
+.wp-block-button.is-style-uyai-light .wp-block-button__link {
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--ink);
+}
+.wp-block-button.is-style-uyai-light .wp-block-button__link:hover { background: var(--wp--preset--color--light); color: var(--wp--preset--color--ink); }
+.wp-block-button.is-style-uyai-outline-light .wp-block-button__link {
+	background: transparent;
+	color: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--base);
+}
+.wp-block-button.is-style-uyai-outline-light .wp-block-button__link:hover { background: var(--wp--preset--color--base); color: var(--wp--preset--color--ink); }
+.wp-block-button.is-style-uyai-link .wp-block-button__link {
+	background: transparent;
+	color: inherit;
+	padding: 0 0 6px;
+	border-bottom: 1px solid currentColor;
+	letter-spacing: var(--wp--custom--letter-spacing--label);
+}
+.wp-block-button.is-style-uyai-link .wp-block-button__link:hover { background: transparent; color: var(--wp--preset--color--accent); }
+.wp-block-button__link { min-height: 48px; display: inline-flex; align-items: center; }
+.wp-block-button.is-style-uyai-link .wp-block-button__link { min-height: 0; }
+
+/* Product cards (Product Collection block) */
+.uyai-product-collection .wp-block-woocommerce-product-template {
+	gap: clamp(20px, 2vw, 32px);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)) !important; /* design: auto-fill 250px */
+}
+.uyai-product-collection .wc-block-components-product-image,
+.uyai-product-collection .wc-block-components-product-image a { display: block; overflow: hidden; background: var(--wp--preset--color--sand); }
+.uyai-product-collection .wc-block-components-product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.uyai-product-collection .wp-block-woocommerce-product-collection li:hover img,
+.uyai-product-collection li:hover .wc-block-components-product-image img { transform: scale(1.04); }
+.uyai-product-collection .wp-block-post-title { font-family: var(--wp--preset--font-family--serif); font-weight: 300; }
+.uyai-product-collection .wp-block-post-title a { text-decoration: none; }
+.uyai-product-collection .wp-block-post-terms { font-size: var(--wp--preset--font-size--eyebrow); letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+.uyai-product-collection .wc-block-components-product-price { font-size: var(--wp--preset--font-size--caption); color: var(--wp--preset--color--price); }
+/* Price reveal on hover is a progressive enhancement for mouse users only; always visible for touch, keyboard and focus. */
+@media (hover: hover) and (pointer: fine) {
+	.uyai-product-collection--reveal .wc-block-components-product-price { opacity: 0; transform: translateY(6px); transition: opacity 0.45s, transform 0.45s; }
+	.uyai-product-collection--reveal li:hover .wc-block-components-product-price,
+	.uyai-product-collection--reveal li:focus-within .wc-block-components-product-price { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.uyai-product-collection .wc-block-components-product-image img,
+	.uyai-product-collection--reveal .wc-block-components-product-price { transition: none; }
+}
+
+/* Editorial trio ("The Glamour Edit"): 1:2 portraits */
+.uyai-portrait img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 2; max-height: 760px; }
+.uyai-portrait { margin: 0; }
+.uyai-fill-media .wp-block-media-text__media img { object-fit: cover; }
+
+/* Footer */
+.uyai-footer .wp-block-navigation { gap: 12px; }
+.uyai-footer .wp-block-navigation__container { gap: 12px; }
+.uyai-footer-label { font-size: var(--wp--preset--font-size--eyebrow); letter-spacing: 0.2em; text-transform: uppercase; color: var(--wp--preset--color--muted); margin: 0 0 12px; }
+.uyai-footer .wp-block-navigation { font-size: var(--wp--preset--font-size--small); letter-spacing: 0; text-transform: none; }
+
+/* Focus visibility baseline */
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.screen-reader-text:focus { clip: auto !important; width: auto; height: auto; }
+
+/* Header utilities: only the bag stays visible below the nav breakpoint (design). */
+@media (max-width: 999.98px) {
+	.uyai-header__utilities > :not(.wp-block-woocommerce-mini-cart) { display: none; }
+}
+
+/* backdrop-filter makes position:fixed children relative to the header; drop it while the overlay menu is open. */
+.uyai-header:has(.is-menu-open) { -webkit-backdrop-filter: none; backdrop-filter: none; }

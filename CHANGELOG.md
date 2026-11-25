@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0-dev — Stage B (unreleased)
+- Added: block theme scaffold `theme/uyai` (theme.json v3 design tokens from approved v2 design, fluid type/spacing, self-hosted Newsreader + Hanken Grotesk).
+- Added: header, announcement bar, footer template parts; templates for pages, posts, archive, search, 404, "Page without title".
+- Added: patterns — hero slider, product showcase (Trending), product showcase (Curated), editorial trio, brand story, homepage composition.
+- Added: hero slider as progressive enhancement over core Cover blocks (pause control, reduced motion, inert hidden slides).
+- Added: block styles (eyebrow, light/outline/link buttons, editorial trio).
+- Changed (approved deviations): muted text and hover colours darkened for WCAG AA; product price reveal limited to fine pointers.
+- Dev tooling (not shipped): `dev/` Playground blueprint, block-markup normaliser, demo seeder.

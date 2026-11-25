@@ -28,7 +28,7 @@ A block theme meets the brief's top priorities (no-code control of every section
 | ADR-004 | Hero slider = **Group of core Cover blocks** (one per slide) + registered `uyai/hero-slider` *block style* + ~1–2 KB view script and CSS. No custom block. Without JS: slides stack gracefully / first slide shown. Pause control, reduced-motion, keyboard accessible | Core has no carousel; custom block is last resort; keeps content in native blocks | Proposed — **needs approval** |
 | ADR-005 | Product grids = WooCommerce **Product Collection** block with theme-provided patterns (Trending: Best-sellers/Featured; Curated: hand-picked). Card styled via block styles/theme.json, not template copies | Data comes from WC; extensible; no hard-coded IDs | Proposed |
 | ADR-006 | Single product, shop, archive, cart, checkout, account use **WooCommerce block templates** registered in theme `templates/`; keep Classic Product Template block available as documented fallback if tested extensions require hooks | Interop without custom templates | Proposed — validate in Stage D |
-| ADR-007 | Header/footer as **template parts**; announcement bar inside header part; mobile menu = core Navigation overlay with CSS to match design and 1000px breakpoint | Native; editable | Proposed |
+| ADR-007 | Header/footer as **template parts**; announcement bar is its own part (so only the header sticks); mobile menu = core Navigation overlay with CSS to match design and 1000px breakpoint | Native; editable | Proposed |
 | ADR-008 | Fonts self-hosted (Newsreader variable, Hanken Grotesk) via theme.json `fontFace`, latin subset, `font-display: swap`, preload the display face used in LCP | Privacy + CWV | Proposed |
 | ADR-009 | Images: import to Media Library, WP generates srcset; theme registers needed sizes only; hero in WebP/AVIF | CWV, Media Library control | Proposed |
 | ADR-010 | **Theme = presentation only.** No CPTs/business data. A companion plugin is **not planned**; revisit only if a requirement must outlive theme switches (e.g. starter importer) | Separation requirement | Proposed |
@@ -48,7 +48,7 @@ uyai/ (theme, slug "uyai", text domain "uyai")
 ├─ templates/           index, front-page, home, page, single, archive, search, 404,
 │                       woocommerce: archive-product, single-product, product-search-results,
 │                       taxonomy-product_cat/tag, page-cart, page-checkout, order-confirmation
-├─ parts/               header, footer, mini-cart drawer, product-card
+├─ parts/               announcement, header, footer (+ mini-cart drawer, product-card later)
 ├─ patterns/            hero-slider, product-showcase, collection-grid, editorial-trio,
 │                       brand-story, promo-banner, testimonials, faq, newsletter,
 │                       cta, contact, editorial/blog, announcement
