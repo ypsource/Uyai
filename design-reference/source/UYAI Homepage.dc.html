@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EC;color:#16130F;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#16130F;text-decoration:none}a:hover{color:#8A7456}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F6F2EC">
+
+<sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}">
+<div style="background:#16130F;color:#E9E2D8;text-align:center;font-size:11px;letter-spacing:0.28em;padding:11px 16px;text-transform:uppercase;font-weight:400">Complimentary international shipping on orders $350 or more</div>
+</sc-if>
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(246,242,236,0.94);backdrop-filter:blur(8px);border-bottom:1px solid #E3DBCF">
+<div style="max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<nav style="display:flex;gap:clamp(16px,2.2vw,36px);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;white-space:nowrap">
+<a href="#collection">Collection</a><a href="#collection">Best Sellers</a><a href="#story">Maison</a><a href="#footer">Contact</a>
+</nav>
+</sc-if>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleMenu }}" style="justify-self:start;background:none;border:none;padding:0;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;color:#16130F;min-height:44px">{{ menuLabel }}</button>
+</sc-if>
+<a href="#" style="font-family:'Bodoni Moda',serif;font-size:30px;letter-spacing:0.42em;padding-left:0.42em;font-weight:400">UYAI</a>
+<div style="display:flex;justify-content:flex-end;gap:clamp(16px,2.2vw,32px);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;white-space:nowrap">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><a href="#">Search</a><a href="#">Wishlist ({{ wishCount }})</a></sc-if>
+<a href="#" onClick="{{ toggleBag }}">Bag ({{ bagCount }})</a>
+</div>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav style="display:flex;flex-direction:column;border-top:1px solid #E3DBCF;padding:8px clamp(20px,4vw,56px) 20px;font-family:'Bodoni Moda',serif;font-size:26px">
+<a href="#collection" onClick="{{ toggleMenu }}" style="padding:12px 0">Collection</a><a href="#collection" onClick="{{ toggleMenu }}" style="padding:12px 0">Best Sellers</a><a href="#story" onClick="{{ toggleMenu }}" style="padding:12px 0">Maison</a><a href="#footer" onClick="{{ toggleMenu }}" style="padding:12px 0">Contact</a><a href="#" style="padding:12px 0">Wishlist ({{ wishCount }})</a>
+</nav>
+</sc-if>
+<div>
+</div>
+</header>
+
+<sc-if value="{{ heroSplit }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Hero" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));min-height:calc(100vh - 110px);border-bottom:1px solid #E3DBCF">
+<div style="display:flex;flex-direction:column;justify-content:space-between;padding:clamp(40px,6vw,88px) clamp(20px,5vw,72px);gap:48px">
+<div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#6B6259">Human Hair · Maison UYAI</div>
+<div>
+<h1 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(52px,7.4vw,118px);line-height:0.96;letter-spacing:-0.02em;margin:0 0 36px">The Art of<br><em style="font-style:italic;color:#8A7456">Beautiful</em> Hair</h1>
+<p style="max-width:420px;font-size:16px;line-height:1.7;font-weight:300;color:#3D3630;margin:0 0 44px;text-wrap:pretty">Premium Human Hair Wigs, Extensions &amp; Beauty Essentials designed to enhance your confidence and celebrate your individuality.</p>
+<a href="#collection" style="display:inline-flex;align-items:center;gap:18px;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;border-bottom:1px solid #16130F;padding-bottom:10px">Shop Hair Collection <span style="font-family:'Bodoni Moda',serif;font-size:16px;letter-spacing:0">→</span></a>
+</div>
+<div style="display:flex;gap:28px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6B6259;flex-wrap:wrap">
+<span>01 — Wigs</span><span>02 — Extensions</span><span>03 — Essentials</span>
+</div>
+</div>
+<div style="position:relative;min-height:560px;background:repeating-linear-gradient(135deg,#E4DCD0 0 1px,#ECE5DB 1px 12px);display:flex;align-items:flex-end;padding:28px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6259;background:#F6F2EC;padding:6px 10px">campaign portrait — model, body wave wig, soft window light</span>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ heroFull }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Hero" style="position:relative;min-height:calc(100vh - 110px);background:repeating-linear-gradient(135deg,#2A2520 0 1px,#1E1A16 1px 12px);display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:clamp(48px,8vw,120px) 24px;color:#F6F2EC">
+<span style="position:absolute;top:24px;left:24px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#A89C8E">full-bleed campaign image — dark, editorial</span>
+<div>
+<div style="font-size:11px;letter-spacing:0.34em;text-transform:uppercase;color:#CFC4B5;margin-bottom:28px">Human Hair · Maison UYAI</div>
+<h1 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(56px,9vw,140px);line-height:0.95;letter-spacing:-0.02em;margin:0 0 32px">The Art of <em style="font-style:italic">Beautiful</em> Hair</h1>
+<p style="max-width:480px;margin:0 auto 44px;font-size:16px;line-height:1.7;font-weight:300;color:#E4DCD0;text-wrap:pretty">Premium Human Hair Wigs, Extensions &amp; Beauty Essentials designed to enhance your confidence and celebrate your individuality.</p>
+<a href="#collection" style="display:inline-block;color:#F6F2EC;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;border:1px solid #F6F2EC;padding:18px 40px">Shop Hair Collection</a>
+</div>
+</section>
+</sc-if>
+
+<section data-screen-label="Categories" style="max-width:1440px;margin:0 auto;padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,28px)">
+<sc-for list="{{ categories }}" as="c" hint-placeholder-count="3">
+<a href="#collection" style="display:flex;flex-direction:column;gap:22px">
+<div style="aspect-ratio:3/4;background:repeating-linear-gradient(135deg,#E4DCD0 0 1px,#ECE5DB 1px 12px);display:flex;align-items:flex-end;padding:16px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6259">{{ c.img }}</span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #16130F;padding-top:16px">
+<span style="font-family:'Bodoni Moda',serif;font-size:26px">{{ c.name }}</span>
+<span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase">Shop →</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="collection" data-screen-label="Collection" style="border-top:1px solid #E3DBCF">
+<div style="max-width:1440px;margin:0 auto;padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px)">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px">
+<h2 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;margin:0;letter-spacing:-0.01em">The <em>Collection</em></h2>
+<div style="display:flex;gap:32px;flex-wrap:wrap">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.onClick }}" style="background:none;border:none;border-bottom:1px solid {{ t.line }};color:{{ t.color }};padding:0 0 8px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;cursor:pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,28px) clamp(16px,2vw,28px)">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+<article style="display:flex;flex-direction:column;gap:18px">
+<div style="position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#E4DCD0 0 1px,#ECE5DB 1px 12px);display:flex;align-items:flex-end;padding:14px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6259">product shot</span>
+<button onClick="{{ p.onWish }}" aria-label="Add to wishlist" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid #16130F;background:{{ p.wishBg }};color:{{ p.wishFg }};font-size:14px;cursor:pointer;font-family:'Bodoni Moda',serif">♡</button>
+<button onClick="{{ p.onAdd }}" style="position:absolute;left:14px;right:14px;bottom:14px;height:46px;background:#16130F;color:#F6F2EC;border:none;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;cursor:pointer;opacity:0.92" style-hover="opacity:1">{{ p.addLabel }}</button>
+</div>
+<div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline">
+<h3 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:19px;margin:0;line-height:1.3">{{ p.name }}</h3>
+<sc-if value="{{ showPrices }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#3D3630;white-space:nowrap">$99</span></sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section data-screen-label="Glamour Edit" style="background:#16130F;color:#F6F2EC">
+<div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+<div style="min-height:640px;background:repeating-linear-gradient(135deg,#2A2520 0 1px,#1E1A16 1px 12px);display:flex;align-items:flex-end;padding:24px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#A89C8E">editorial image — the glamour edit</span>
+</div>
+<div style="padding:clamp(56px,8vw,120px) clamp(24px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:32px">
+<div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#CFC4B5">Edit No. 01</div>
+<h2 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(44px,5.6vw,84px);line-height:1;margin:0">The Glamour <em>Edit</em></h2>
+<p style="max-width:400px;font-size:16px;line-height:1.7;font-weight:300;color:#E4DCD0;margin:0;text-wrap:pretty">Elevate your everyday look with luxurious human hair wigs and extensions crafted for beauty, comfort, and confidence.</p>
+<a href="#collection" style="align-self:flex-start;color:#F6F2EC;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;border-bottom:1px solid #F6F2EC;padding-bottom:10px">Explore Collection</a>
+</div>
+</div>
+</section>
+
+<section data-screen-label="Editorial pair" style="max-width:1440px;margin:0 auto;padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(40px,5vw,72px)">
+<div style="display:flex;flex-direction:column;gap:28px">
+<div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#E4DCD0 0 1px,#ECE5DB 1px 12px);display:flex;align-items:flex-end;padding:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6259">lifestyle image — styling</span></div>
+<h3 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,3vw,44px);margin:0">Discover Your Perfect Look</h3>
+<p style="font-size:15px;line-height:1.7;font-weight:300;color:#3D3630;margin:0;max-width:420px">Premium hair solutions designed for every style, occasion, and lifestyle.</p>
+<a href="#collection" style="align-self:flex-start;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;border-bottom:1px solid #16130F;padding-bottom:10px">Shop Now</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px;padding-top:clamp(0px,10vw,160px)">
+<div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#E4DCD0 0 1px,#ECE5DB 1px 12px);display:flex;align-items:flex-end;padding:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6259">still life — beauty essentials</span></div>
+<h3 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,3vw,44px);margin:0">Elevated Beauty</h3>
+<p style="font-size:15px;line-height:1.7;font-weight:300;color:#3D3630;margin:0;max-width:420px">Luxury beauty essentials curated for modern women who embrace confidence and elegance.</p>
+<a href="#collection" style="align-self:flex-start;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;border-bottom:1px solid #16130F;padding-bottom:10px">View Collection</a>
+</div>
+</section>
+
+<section id="story" data-screen-label="Story" style="border-top:1px solid #E3DBCF;background:#EFE9E1">
+<div style="max-width:1100px;margin:0 auto;padding:clamp(80px,12vw,160px) clamp(20px,4vw,56px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:36px">
+<div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#6B6259">Our Story</div>
+<h2 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,5.4vw,80px);line-height:1.02;margin:0;max-width:900px;text-wrap:balance">Beauty Begins with <em style="color:#8A7456">Confidence</em></h2>
+<p style="max-width:680px;font-size:17px;line-height:1.8;font-weight:300;color:#3D3630;margin:0;text-wrap:pretty">At UYAI, we believe beauty is deeply personal and every woman deserves to feel confident in her own unique style. Our premium human hair wigs and extensions are carefully crafted using high-quality materials to deliver a natural look, exceptional comfort, and long-lasting beauty.</p>
+<a href="#" style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;border-bottom:1px solid #16130F;padding-bottom:10px">Our Story</a>
+</div>
+</section>
+
+<section data-screen-label="Newsletter" style="max-width:1440px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;align-items:end">
+<div>
+<h2 style="font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(34px,3.6vw,52px);margin:0 0 18px">Join the UYAI Community</h2>
+<p style="font-size:15px;line-height:1.7;font-weight:300;color:#3D3630;margin:0;max-width:440px">Be the first to discover new arrivals, exclusive offers, beauty tips, and luxury hair collections.</p>
+</div>
+<sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ subscribe }}" style="display:flex;border-bottom:1px solid #16130F">
+<input type="email" required placeholder="Email address" style="flex:1;min-width:0;background:none;border:none;outline:none;padding:16px 0;font-family:'Jost',sans-serif;font-size:15px;color:#16130F">
+<button type="submit" style="background:none;border:none;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;cursor:pointer;color:#16130F">Subscribe →</button>
+</form>
+</sc-if>
+<sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:24px;border-bottom:1px solid #16130F;padding:12px 0">Thank you. Welcome to the maison.</div>
+</sc-if>
+</section>
+
+<footer id="footer" style="background:#16130F;color:#CFC4B5">
+<div style="max-width:1440px;margin:0 auto;padding:clamp(64px,8vw,100px) clamp(20px,4vw,56px) 32px">
+<div style="font-family:'Bodoni Moda',serif;font-size:clamp(72px,16vw,240px);letter-spacing:0.3em;line-height:1;color:#F6F2EC;margin-bottom:64px">UYAI</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;padding-bottom:56px;border-bottom:1px solid #3A332C">
+<div style="display:flex;flex-direction:column;gap:14px"><span style="color:#8C8175">Shop</span><a href="#" style="color:#E9E2D8">Products</a><a href="#" style="color:#E9E2D8">Best Sellers</a></div>
+<div style="display:flex;flex-direction:column;gap:14px"><span style="color:#8C8175">Maison</span><a href="#" style="color:#E9E2D8">About</a><a href="#" style="color:#E9E2D8">Contact</a></div>
+<div style="display:flex;flex-direction:column;gap:14px"><span style="color:#8C8175">Care</span><a href="#" style="color:#E9E2D8">Terms &amp; Conditions</a><a href="#" style="color:#E9E2D8">Privacy Policy</a><a href="#" style="color:#E9E2D8">Return Policy</a></div>
+<div style="display:flex;flex-direction:column;gap:14px"><span style="color:#8C8175">Follow</span><a href="#" style="color:#E9E2D8">Instagram</a><a href="#" style="color:#E9E2D8">TikTok</a><a href="#" style="color:#E9E2D8">Facebook</a></div>
+</div>
+<div style="padding-top:28px;font-size:11px;letter-spacing:0.16em;color:#8C8175">© 2026 Uyai. All rights reserved.</div>
+</div>
+</footer>
+
+<sc-if value="{{ bagOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ toggleBag }}" style="position:fixed;inset:0;background:rgba(22,19,15,0.35);z-index:40"></div>
+<aside style="position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#F6F2EC;z-index:41;padding:36px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Bodoni Moda',serif;font-size:30px">Your Bag</span><button onClick="{{ toggleBag }}" style="background:none;border:none;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;cursor:pointer">Close</button></div>
+<div style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:20px">
+<sc-for list="{{ bagItems }}" as="b" hint-placeholder-count="0">
+<div style="display:flex;gap:16px;border-bottom:1px solid #E3DBCF;padding-bottom:20px">
+<div style="width:72px;height:90px;flex:none;background:repeating-linear-gradient(135deg,#E4DCD0 0 1px,#ECE5DB 1px 12px)"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bodoni Moda',serif;font-size:17px">{{ b.name }}</span><span style="font-size:13px;color:#6B6259">Qty {{ b.qty }} · ${{ b.total }}</span></div>
+</div>
+</sc-for>
+<sc-if value="{{ bagEmpty }}" hint-placeholder-val="{{ true }}"><p style="font-size:15px;font-weight:300;color:#6B6259;margin:0">Your bag is empty.</p></sc-if>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:0.2em;text-transform:uppercase"><span>Subtotal</span><span>${{ subtotal }}</span></div>
+<button style="height:56px;background:#16130F;color:#F6F2EC;border:none;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;cursor:pointer">Checkout</button>
+</aside>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;split&quot;,&quot;full&quot;],&quot;default&quot;:&quot;split&quot;,&quot;tsType&quot;:&quot;'split'|'full'&quot;},&quot;showPrices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showAnnouncement&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { tab: 'trending', wish: {}, bag: {}, bagOpen: false, subscribed: false };
+  lists = {
+    trending: ['Body Wave Human Hair Wig', 'Luxury Straight Lace Wig', 'Deep Curly Human Hair Wig', 'Premium Hair Extensions'],
+    curated: ['Luxury Human Hair Wigs', 'Clip-In Hair Extensions', 'Lace Front Collections', 'Beauty Accessories'],
+    signature: ['Silky Straight HD Lace Wig', 'Body Wave Luxury Wig', 'Deep Curly Lace Front', 'Premium Blonde Collection']
+  };
+  componentDidMount() { this.onR = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onR); this.onR(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); }
+  renderVals() {
+    const s = this.state, p = this.props;
+    const tabDefs = [['trending', 'Trending Now'], ['curated', 'Curated For You'], ['signature', 'Signature']];
+    const bagItems = Object.entries(s.bag).map(([name, qty]) => ({ name, qty, total: qty * 99 }));
+    const bagCount = bagItems.reduce((a, b) => a + b.qty, 0);
+    const heroSplit = (p.heroStyle ?? 'split') === 'split';
+    const wide = (s.vw ?? window.innerWidth) >= 1000;
+    return {
+      wide, narrow: !wide, menuOpen: !wide && s.menuOpen,
+      menuLabel: s.menuOpen ? 'Close' : 'Menu',
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
+      showBar: p.showAnnouncement ?? true,
+      showPrices: p.showPrices ?? true,
+      heroSplit, heroFull: !heroSplit,
+      categories: [
+        { name: 'Human Hair Wigs', img: 'category — wigs' },
+        { name: 'Hair Extensions', img: 'category — extensions' },
+        { name: 'Best Sellers', img: 'category — best sellers' }
+      ],
+      tabs: tabDefs.map(([k, label]) => ({
+        label, color: s.tab === k ? '#16130F' : '#8C8175', line: s.tab === k ? '#16130F' : 'transparent',
+        onClick: () => this.setState({ tab: k })
+      })),
+      products: this.lists[s.tab].map(name => {
+        const w = !!s.wish[name];
+        return {
+          name, wishBg: w ? '#16130F' : '#F6F2EC', wishFg: w ? '#F6F2EC' : '#16130F',
+          addLabel: s.bag[name] ? `In Bag (${s.bag[name]})` : 'Add to Bag',
+          onWish: () => this.setState(st => ({ wish: { ...st.wish, [name]: !st.wish[name] } })),
+          onAdd: () => this.setState(st => ({ bag: { ...st.bag, [name]: (st.bag[name] || 0) + 1 }, bagOpen: true }))
+        };
+      }),
+      wishCount: Object.values(s.wish).filter(Boolean).length,
+      bagCount, bagItems, bagEmpty: bagCount === 0, subtotal: bagCount * 99,
+      bagOpen: s.bagOpen,
+      toggleBag: e => { e && e.preventDefault(); this.setState(st => ({ bagOpen: !st.bagOpen })); },
+      subscribed: s.subscribed, notSubscribed: !s.subscribed,
+      subscribe: e => { e.preventDefault(); this.setState({ subscribed: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

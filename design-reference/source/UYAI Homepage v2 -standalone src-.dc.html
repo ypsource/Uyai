@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ext-resource-dependency" content="assets/hero-1.png" data-resource-id="img_hero_1" />
+<meta name="ext-resource-dependency" content="assets/hero-2.png" data-resource-id="img_hero_2" />
+<meta name="ext-resource-dependency" content="assets/hero-3.png" data-resource-id="img_hero_3" />
+<meta name="ext-resource-dependency" content="assets/sq-bodywave.png" data-resource-id="img_sq_bodywave" />
+<meta name="ext-resource-dependency" content="assets/sq-straight.png" data-resource-id="img_sq_straight" />
+<meta name="ext-resource-dependency" content="assets/sq-curly.png" data-resource-id="img_sq_curly" />
+<meta name="ext-resource-dependency" content="assets/sq-portrait-curls.png" data-resource-id="img_sq_portrait_curls" />
+<meta name="ext-resource-dependency" content="assets/portrait-duo.png" data-resource-id="img_portrait_duo" />
+<meta name="ext-resource-dependency" content="assets/portrait-group.png" data-resource-id="img_portrait_group" />
+<meta name="ext-resource-dependency" content="assets/sq-tools.png" data-resource-id="img_sq_tools" />
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#F1ECE4"><svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#F1ECE4"/><text x="600" y="460" text-anchor="middle" font-family="Georgia,serif" font-size="180" letter-spacing="40" fill="#2B2622">UYAI</text></svg></template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1ECE4;color:#2B2622;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2B2622;text-decoration:none;transition:color .3s}a:hover{color:#8C6E55}
+*{box-sizing:border-box}img{display:block}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F1ECE4">
+
+<div data-screen-label="Shipping banner" style="background:#E4DCCF;color:#2B2622;text-align:center;font-size:11px;letter-spacing:0.22em;padding:10px 16px;text-transform:uppercase">Complimentary worldwide shipping on orders over $350</div>
+
+<header style="position:sticky;top:0;z-index:30;background:rgba(241,236,228,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #DDD3C4">
+<div style="max-width:1480px;margin:0 auto;padding:14px clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<nav style="display:flex;gap:clamp(18px,2.2vw,34px);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap">
+<a href="#trending">Wigs</a><a href="#trending">Extensions</a><a href="#curated">Essentials</a><a href="#story">The Maison</a>
+</nav>
+</sc-if>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleMenu }}" aria-label="Menu" style="justify-self:start;background:none;border:none;padding:0;min-height:44px;min-width:44px;display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer">
+<span style="display:block;width:24px;height:1px;background:#2B2622"></span><span style="display:block;width:16px;height:1px;background:#2B2622"></span>
+</button>
+</sc-if>
+<a href="#" style="display:block"><img src="assets/logo.png" alt="UYAI" style="height:clamp(34px,3.4vw,44px);width:auto"></a>
+<div style="display:flex;justify-content:flex-end;gap:clamp(18px,2.2vw,30px);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><a href="#">Search</a><a href="#">Account</a></sc-if>
+<a href="#">Bag (0)</a>
+</div>
+</div>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:#F1ECE4;display:flex;flex-direction:column;padding:14px 24px 40px">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:62px">
+<img src="assets/logo.png" alt="UYAI" style="height:34px;width:auto">
+<button onClick="{{ toggleMenu }}" style="background:none;border:none;font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;min-height:44px;color:#2B2622">Close</button>
+</div>
+<nav style="display:flex;flex-direction:column;margin-top:48px;font-family:'Newsreader',serif;font-weight:300;font-size:40px;line-height:1.1">
+<a href="#trending" onClick="{{ toggleMenu }}" style="padding:12px 0;border-bottom:1px solid #DDD3C4">Wigs</a>
+<a href="#trending" onClick="{{ toggleMenu }}" style="padding:12px 0;border-bottom:1px solid #DDD3C4">Extensions</a>
+<a href="#curated" onClick="{{ toggleMenu }}" style="padding:12px 0;border-bottom:1px solid #DDD3C4">Essentials</a>
+<a href="#story" onClick="{{ toggleMenu }}" style="padding:12px 0;border-bottom:1px solid #DDD3C4">The Maison</a>
+</nav>
+<div style="margin-top:auto;display:flex;gap:28px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase"><a href="#">Search</a><a href="#">Account</a><a href="#">Wishlist</a></div>
+</div>
+</sc-if>
+
+<section data-screen-label="Hero" style="position:relative;height:min(calc(100vh - 110px),960px);min-height:560px;overflow:hidden;background:#2B2622">
+<sc-for list="{{ slides }}" as="s" hint-placeholder-count="1">
+<img src="{{ s.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:{{ s.op }};transform:scale({{ s.scale }});transition:opacity 1.4s ease, transform 8s ease-out">
+</sc-for>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,38,34,0) 45%,rgba(30,26,23,0.55) 100%)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;max-width:1480px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(36px,5vw,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;color:#F7F3EE">
+<div style="max-width:620px">
+<div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;margin-bottom:20px;color:#EDE5DA">{{ cur.eyebrow }}</div>
+<h1 style="font-family:'Newsreader',serif;font-weight:300;font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-0.015em;margin:0 0 22px;text-wrap:balance">{{ cur.title }}</h1>
+<p style="font-size:16px;line-height:1.65;font-weight:300;margin:0 0 32px;max-width:460px;color:#F1ECE4;text-wrap:pretty">{{ cur.body }}</p>
+<a href="#trending" style="display:inline-flex;align-items:center;min-height:48px;padding:0 32px;background:#F1ECE4;color:#2B2622;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">{{ cur.cta }}</a>
+</div>
+<div style="display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:0.14em">
+<button onClick="{{ prev }}" aria-label="Previous" style="width:44px;height:44px;border:1px solid rgba(247,243,238,0.6);border-radius:50%;background:none;color:#F7F3EE;cursor:pointer;font-size:15px">←</button>
+<span style="font-variant-numeric:tabular-nums;min-width:56px;text-align:center">{{ counter }}</span>
+<button onClick="{{ next }}" aria-label="Next" style="width:44px;height:44px;border:1px solid rgba(247,243,238,0.6);border-radius:50%;background:none;color:#F7F3EE;cursor:pointer;font-size:15px">→</button>
+</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:2px;display:flex;gap:2px">
+<sc-for list="{{ slides }}" as="s" hint-placeholder-count="3">
+<button onClick="{{ s.go }}" aria-label="Go to slide" style="flex:1;border:none;padding:0;cursor:pointer;background:{{ s.bar }}"></button>
+</sc-for>
+</div>
+</section>
+
+<section id="trending" data-screen-label="Trending Now" style="max-width:1480px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(20px,4vw,56px)">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px">
+<div>
+<div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#7A6E62;margin-bottom:16px">Most coveted</div>
+<h2 style="font-family:'Newsreader',serif;font-weight:300;font-size:clamp(38px,4.4vw,64px);line-height:1;margin:0;letter-spacing:-0.01em">Trending Now</h2>
+</div>
+<a href="#" style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;border-bottom:1px solid #2B2622;padding-bottom:6px;white-space:nowrap">View all</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(20px,2vw,32px)">
+<sc-for list="{{ trending }}" as="p" hint-placeholder-count="4">
+<a href="#" onMouseEnter="{{ p.enter }}" onMouseLeave="{{ p.leave }}" style="display:flex;flex-direction:column;gap:18px">
+<div style="aspect-ratio:1/1;overflow:hidden;background:#E4DCCF"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;transform:scale({{ p.zoom }});transition:transform 1.2s ease"></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A6E62">{{ p.type }}</span>
+<span style="font-family:'Newsreader',serif;font-size:21px;line-height:1.25">{{ p.name }}</span>
+<span style="font-size:14px;color:#5A5048;opacity:{{ p.priceOp }};transform:translateY({{ p.priceY }});transition:opacity .45s, transform .45s">$99</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section data-screen-label="The Glamour Edit" style="background:#2B2622;color:#F1ECE4">
+<div style="max-width:1480px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,4vw,64px);align-items:center">
+<div style="aspect-ratio:1/2;max-height:760px;overflow:hidden"><img src="assets/portrait-blonde.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="display:flex;flex-direction:column;gap:28px;padding:clamp(0px,2vw,24px) 0">
+<div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#C9BBA8">The Season's Edit</div>
+<h2 style="font-family:'Newsreader',serif;font-weight:300;font-size:clamp(44px,5.2vw,80px);line-height:1;margin:0;letter-spacing:-0.015em">The Glamour <em>Edit</em></h2>
+<p style="font-size:16px;line-height:1.75;font-weight:300;color:#DDD3C4;margin:0;max-width:400px;text-wrap:pretty">A season of volume, shine and movement. Our stylists' selection of pieces made for evenings that linger.</p>
+<a href="#" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 32px;border:1px solid #F1ECE4;color:#F1ECE4;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">Explore the Edit</a>
+</div>
+<div style="aspect-ratio:1/2;max-height:760px;overflow:hidden"><img src="assets/portrait-orange.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+</div>
+</section>
+
+<section id="curated" data-screen-label="Curated For You" style="max-width:1480px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(20px,4vw,56px)">
+<div style="text-align:center;margin-bottom:56px">
+<div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#7A6E62;margin-bottom:16px">Chosen to complement</div>
+<h2 style="font-family:'Newsreader',serif;font-weight:300;font-size:clamp(38px,4.4vw,64px);line-height:1;margin:0;letter-spacing:-0.01em">Curated for You</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(20px,2vw,32px)">
+<sc-for list="{{ curated }}" as="p" hint-placeholder-count="4">
+<a href="#" onMouseEnter="{{ p.enter }}" onMouseLeave="{{ p.leave }}" style="display:flex;flex-direction:column;gap:18px">
+<div style="aspect-ratio:3/4;overflow:hidden;background:#E4DCCF"><img src="{{ p.img }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;transform:scale({{ p.zoom }});transition:transform 1.2s ease"></div>
+<div style="display:flex;flex-direction:column;gap:6px;text-align:center;align-items:center">
+<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A6E62">{{ p.type }}</span>
+<span style="font-family:'Newsreader',serif;font-size:21px;line-height:1.25">{{ p.name }}</span>
+<span style="font-size:14px;color:#5A5048;opacity:{{ p.priceOp }};transform:translateY({{ p.priceY }});transition:opacity .45s, transform .45s">$99</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="story" data-screen-label="Brand story" style="background:#E4DCCF">
+<div style="max-width:1480px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">
+<div style="min-height:clamp(440px,60vw,820px);overflow:hidden"><img src="assets/portrait-salon.png" alt="A stylist finishing a UYAI piece" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="padding:clamp(56px,8vw,120px) clamp(24px,6vw,104px);display:flex;flex-direction:column;justify-content:center;gap:30px">
+<div style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#6E6257">The Maison</div>
+<h2 style="font-family:'Newsreader',serif;font-weight:300;font-size:clamp(40px,4.6vw,72px);line-height:1.02;margin:0;letter-spacing:-0.015em;text-wrap:balance">Beauty Begins with <em>Confidence</em></h2>
+<p style="font-size:17px;line-height:1.8;font-weight:300;color:#453C35;margin:0;max-width:500px;text-wrap:pretty">UYAI was founded on a simple belief: beauty is personal. Every wig and extension is made from premium human hair, cut, coloured and finished by hand to look natural, feel weightless and last.</p>
+<p style="font-size:17px;line-height:1.8;font-weight:300;color:#453C35;margin:0;max-width:500px;text-wrap:pretty">We make pieces for the everyday and the extraordinary, and for the woman who wears both.</p>
+<a href="#" style="align-self:flex-start;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;border-bottom:1px solid #2B2622;padding-bottom:6px">Our Story</a>
+</div>
+</div>
+</section>
+
+<footer style="background:#F1ECE4;border-top:1px solid #DDD3C4">
+<div style="max-width:1480px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,4vw,56px) 28px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start">
+<img src="assets/logo.png" alt="UYAI" style="height:52px;width:auto">
+<div style="display:flex;gap:clamp(40px,6vw,96px);flex-wrap:wrap;font-size:13px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#7A6E62">Shop</span><a href="#">Products</a><a href="#">Best Sellers</a></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#7A6E62">Maison</span><a href="#">About</a><a href="#">Contact</a></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#7A6E62">Follow</span><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:#7A6E62;border-top:1px solid #DDD3C4;padding-top:24px">
+<span>© 2026 Uyai. All rights reserved.</span>
+<div style="display:flex;gap:24px;flex-wrap:wrap"><a href="#" style="color:#7A6E62">Terms &amp; Conditions</a><a href="#" style="color:#7A6E62">Privacy Policy</a><a href="#" style="color:#7A6E62">Returns</a></div>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;priceDisplay&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hover&quot;,&quot;always&quot;],&quot;default&quot;:&quot;hover&quot;,&quot;tsType&quot;:&quot;'hover'|'always'&quot;},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { i: 0, hover: null, menuOpen: false, vw: null };
+  slidesData = [
+    { img: (window.__resources?.img_hero_1 || 'assets/hero-1.png'), eyebrow: 'Human hair, hand-finished', title: 'The Art of Beautiful Hair', body: 'Ethically sourced human hair, hand-finished for a look that is entirely your own.', cta: 'Discover the Collection' },
+    { img: (window.__resources?.img_hero_2 || 'assets/hero-2.png'), eyebrow: 'Every texture, every tone', title: 'Made for Every Texture', body: 'From silken straight to deep curl, each piece is crafted to move and feel like your own.', cta: 'Shop Wigs' },
+    { img: (window.__resources?.img_hero_3 || 'assets/hero-3.png'), eyebrow: 'Extensions & essentials', title: 'The Quiet Luxury of Confidence', body: 'Extensions and essentials, considered down to the last strand.', cta: 'Shop Extensions' }
+  ];
+  trendingData = [
+    { name: 'Body Wave Human Hair Wig', type: 'Wig', img: (window.__resources?.img_sq_bodywave || 'assets/sq-bodywave.png') },
+    { name: 'Luxury Straight Lace Wig', type: 'Lace wig', img: (window.__resources?.img_sq_straight || 'assets/sq-straight.png') },
+    { name: 'Deep Curly Human Hair Wig', type: 'Wig', img: (window.__resources?.img_sq_curly || 'assets/sq-curly.png') },
+    { name: 'Premium Hair Extensions', type: 'Extensions', img: (window.__resources?.img_sq_portrait_curls || 'assets/sq-portrait-curls.png') }
+  ];
+  curatedData = [
+    { name: 'Luxury Human Hair Wigs', type: 'Wigs', img: (window.__resources?.img_portrait_duo || 'assets/portrait-duo.png') },
+    { name: 'Clip-In Hair Extensions', type: 'Extensions', img: (window.__resources?.img_portrait_group || 'assets/portrait-group.png') },
+    { name: 'Lace Front Collection', type: 'Lace front', img: (window.__resources?.img_sq_portrait_curls || 'assets/sq-portrait-curls.png') },
+    { name: 'Beauty Accessories', type: 'Essentials', img: (window.__resources?.img_sq_tools || 'assets/sq-tools.png') }
+  ];
+  componentDidMount() {
+    this.onR = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('resize', this.onR); this.onR();
+    this.start();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); clearInterval(this.t); }
+  start() { clearInterval(this.t); if (this.props.autoplay ?? true) this.t = setInterval(() => this.go(this.state.i + 1, true), 6500); }
+  go(n, auto) { const len = this.slidesData.length; this.setState({ i: (n + len) % len }); if (!auto) this.start(); }
+  cards(list, key) {
+    const s = this.state, always = (this.props.priceDisplay ?? 'hover') === 'always' || (s.vw && s.vw < 1000);
+    return list.map((p, j) => {
+      const id = key + j, on = s.hover === id;
+      return { ...p, zoom: on ? 1.04 : 1, priceOp: always || on ? 1 : 0, priceY: always || on ? '0px' : '6px',
+        enter: () => this.setState({ hover: id }), leave: () => this.setState({ hover: null }) };
+    });
+  }
+  renderVals() {
+    const s = this.state, wide = (s.vw ?? window.innerWidth) >= 1000, len = this.slidesData.length;
+    return {
+      wide, narrow: !wide, menuOpen: !wide && s.menuOpen,
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
+      slides: this.slidesData.map((d, j) => ({ img: d.img, op: j === s.i ? 1 : 0, scale: j === s.i ? 1.06 : 1,
+        bar: j === s.i ? '#F7F3EE' : 'rgba(247,243,238,0.3)', go: () => this.go(j) })),
+      cur: this.slidesData[s.i],
+      counter: `0${s.i + 1} / 0${len}`,
+      prev: () => this.go(s.i - 1), next: () => this.go(s.i + 1),
+      trending: this.cards(this.trendingData, 't'),
+      curated: this.cards(this.curatedData, 'c')
+    };
+  }
+}
+</script>
+</body>
+</html>
