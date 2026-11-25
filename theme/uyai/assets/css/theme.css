@@ -1,5 +1,11 @@
 /* UYAI theme: component styles that theme.json cannot express. Tokens come from theme.json. */
 
+/* Root template parts sit flush (the design has no gap between banner, header, sections, footer). */
+.wp-site-blocks > * + * { margin-block-start: 0; }
+
+/* Full-bleed sections inside page content sit flush against each other. */
+.wp-block-post-content > .alignfull { margin-block: 0; }
+
 /* Sticky header: the template-part wrapper itself must stick (the announcement bar scrolls away). */
 .wp-site-blocks > header.wp-block-template-part {
 	position: sticky;
@@ -32,12 +38,18 @@
 .uyai-header .wp-block-site-logo img { height: clamp(34px, 3.4vw, 44px); width: auto; }
 
 /* Announcement bar */
+.uyai-announcement p { margin: 0; line-height: normal; }
 .uyai-announcement {
 	text-align: center;
 	font-size: var(--wp--preset--font-size--label);
 	letter-spacing: 0.22em;
 	text-transform: uppercase;
 }
+
+/* Header search: keep the row at 44px */
+.uyai-header .wp-block-search { margin: 0; }
+.uyai-header .wp-block-search .wp-block-search__inside-wrapper { min-height: 0; padding: 0; border: 0; }
+.uyai-header .wp-block-search .wp-block-search__input { min-height: 44px; height: 44px; padding-block: 0; }
 
 /* Header search: text button, expands on click (core behaviour) */
 .uyai-header .wp-block-search__button {
@@ -97,6 +109,7 @@
 	letter-spacing: var(--wp--custom--letter-spacing--eyebrow);
 	text-transform: uppercase;
 	font-weight: 400;
+	line-height: normal;
 }
 
 /* Button variations */
@@ -132,7 +145,11 @@
 .uyai-product-collection .wc-block-components-product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
 .uyai-product-collection .wp-block-woocommerce-product-collection li:hover img,
 .uyai-product-collection li:hover .wc-block-components-product-image img { transform: scale(1.04); }
-.uyai-product-collection .wp-block-post-title { font-family: var(--wp--preset--font-family--serif); font-weight: 300; }
+.uyai-product-collection .wp-block-woocommerce-product-template > li > * { margin-block: 0; }
+.uyai-product-collection .wp-block-woocommerce-product-template > li > .wp-block-post-terms { margin-top: 18px; line-height: normal; }
+.uyai-product-collection .wp-block-woocommerce-product-template > li > .wp-block-post-title { margin-top: 6px; line-height: 1.25; font-family: var(--wp--preset--font-family--serif); font-weight: 300; }
+.uyai-product-collection .wp-block-woocommerce-product-template > li > .wp-block-woocommerce-product-price { margin-top: 6px; line-height: normal; }
+.uyai-product-collection .wp-block-woocommerce-product-price .wc-block-components-product-price { line-height: normal; }
 .uyai-product-collection .wp-block-post-title a { text-decoration: none; }
 .uyai-product-collection .wp-block-post-terms { font-size: var(--wp--preset--font-size--eyebrow); letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
 .uyai-product-collection .wc-block-components-product-price { font-size: var(--wp--preset--font-size--caption); color: var(--wp--preset--color--price); }
@@ -148,15 +165,49 @@
 }
 
 /* Editorial trio ("The Glamour Edit"): 1:2 portraits */
-.uyai-portrait img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 2; max-height: 760px; }
-.uyai-portrait { margin: 0; }
-.uyai-fill-media .wp-block-media-text__media img { object-fit: cover; }
+.wp-block-columns.is-style-uyai-edit {
+	gap: clamp(32px, 4vw, 64px);
+	/* Design: auto-fit grid, columns never narrower than 340px (3 across, then 2, then 1) */
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	align-items: center;
+}
+.wp-block-columns.is-style-uyai-edit > .wp-block-column { flex-basis: auto !important; width: auto; min-width: 0; }
+.wp-block-columns.is-style-uyai-edit > .wp-block-column:nth-child(2) { padding-block: clamp(0px, 2vw, 24px); }
+.uyai-portrait { margin: 0; aspect-ratio: 1 / 2; max-height: 760px; overflow: hidden; }
+.uyai-portrait img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto !important; object-fit: cover; }
+.wp-block-media-text.uyai-fill-media { padding-inline: max(0px, calc((100% + 2 * var(--wp--preset--spacing--gutter) - 1480px) / 2)); } /* background stays full-bleed; content capped at the design's 1480px */
+.wp-block-media-text.uyai-fill-media .wp-block-media-text__media { min-height: clamp(440px, 60vw, 820px); }
+/* As in the design, the image keeps its natural proportions (so a portrait photo makes a tall section);
+   the clamp() above is the minimum height. */
+.wp-block-media-text.uyai-fill-media .wp-block-media-text__media img { position: static; width: 100%; height: auto; min-height: 100%; object-fit: cover; }
+.uyai-fill-media .wp-block-media-text__content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 30px;
+	padding: clamp(56px, 8vw, 120px) clamp(24px, 6vw, 104px);
+}
+.uyai-fill-media .wp-block-media-text__content > * { margin: 0; }
+.uyai-fill-media .wp-block-media-text__content p { max-width: 500px; }
+/* Design stacks image over text when a column would be narrower than 440px */
+@media (max-width: 879.98px) {
+	.wp-block-media-text.uyai-fill-media { grid-template-columns: 1fr !important; }
+	.wp-block-media-text.uyai-fill-media > .wp-block-media-text__media,
+	.wp-block-media-text.uyai-fill-media > .wp-block-media-text__content { grid-column: 1; grid-row: auto; }
+}
 
 /* Footer */
 .uyai-footer .wp-block-navigation { gap: 12px; }
 .uyai-footer .wp-block-navigation__container { gap: 12px; }
 .uyai-footer-label { font-size: var(--wp--preset--font-size--eyebrow); letter-spacing: 0.2em; text-transform: uppercase; color: var(--wp--preset--color--muted); margin: 0 0 12px; }
 .uyai-footer .wp-block-navigation { font-size: var(--wp--preset--font-size--small); letter-spacing: 0; text-transform: none; }
+
+.uyai-footer .wp-block-site-logo img { height: 52px; width: auto; }
+.uyai-footer p, .uyai-footer .wp-block-navigation { line-height: normal; }
+.uyai-footer .wp-block-navigation-item__content { line-height: 17px; }
+.uyai-footer .uyai-footer-label { margin-bottom: 12px; }
+.uyai-footer__legal .wp-block-navigation-item__content { line-height: normal; }
 
 /* Focus visibility baseline */
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -170,3 +221,11 @@
 
 /* backdrop-filter makes position:fixed children relative to the header; drop it while the overlay menu is open. */
 .uyai-header:has(.is-menu-open) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Desktop: the header row is sized by the logo; touch-size (44px) targets only below the nav breakpoint. */
+@media (min-width: 1000px) {
+	.uyai-header .wc-block-mini-cart__button,
+	.uyai-header .wp-block-search__button { min-height: 24px; min-width: 24px; }
+	.uyai-header .wp-block-search .wp-block-search__input { min-height: 24px; height: 24px; }
+	.uyai-header .wp-block-navigation__responsive-container-open { min-height: 24px; }
+}

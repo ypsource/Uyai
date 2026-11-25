@@ -62,6 +62,16 @@ const server = http.createServer( ( req, res ) => {
 		return res.end( JSON.stringify( out ) );
 	}
 	if ( req.url === '/axe' ) { res.setHeader( 'content-type', 'text/javascript' ); return res.end( fs.readFileSync( process.env.AXE_PATH ) ); }
+	if ( req.url.startsWith( '/tool/' ) ) { res.setHeader( 'content-type', 'text/javascript' ); return res.end( fs.readFileSync( path.join( root, 'dev', 'tools', path.basename( req.url.slice( 6 ) ) ) ) ); }
+	if ( req.url.startsWith( '/mb' ) ) {
+		const k = new URL( req.url, 'http://x' ).searchParams.get( 'k' );
+		if ( req.method === 'POST' ) {
+			let b = '';
+			req.on( 'data', ( c ) => ( b += c ) );
+			return req.on( 'end', () => { globalThis.__mb = globalThis.__mb || {}; globalThis.__mb[ k ] = b; res.end( 'ok' ); } );
+		}
+		return res.end( ( globalThis.__mb || {} )[ k ] || 'null' );
+	}
 	if ( req.url === '/seed' ) { res.setHeader( 'content-type', 'text/javascript' ); return res.end( fs.readFileSync( path.join( root, 'dev', 'tools', 'seed.js' ) ) ); }
 	if ( req.url === '/out' && req.method === 'POST' ) {
 		let b = '';

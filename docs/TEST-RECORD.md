@@ -115,3 +115,6 @@ Same limits as before: Playground lab environment, no PHP lint/PHPCS, no extensi
 | Plugin Check | Not applicable (plugins only) |
 | After the refactor: homepage renders, block styles still registered, preload and fetchpriority present | Pass |
 Reproduce with `phpcs --standard=phpcs.xml.dist` (config at repo root). Still outstanding: real PHP/MySQL host, payments, extensions, screen reader, Lighthouse, pixel comparison.
+
+## Visual comparison (2026-11-25)
+Rendered the approved design locally and compared 23 landmark rectangles against the theme at 2560, 1440, 1024, 768 and 390 px. Final page heights: 5673/5673, 5420/5420, 6399/6400, 7802/7809, 9211/9218 (reference/theme). Many deviations were found and fixed (announcement height, header row, gaps between sections, card spacing, editorial grid, story section, footer, hero rhythm). Full method and remaining differences: `docs/VISUAL-COMPARISON.md`. After the CSS changes the theme was not re-run through axe, stylelint or Theme Check.

@@ -86,6 +86,7 @@
 				{ "slug": "product", "name": "Product title", "size": "21px" },
 				{ "slug": "heading-3", "name": "Heading 3", "size": "clamp(28px, 3vw, 44px)" },
 				{ "slug": "heading-2", "name": "Heading 2", "size": "clamp(38px, 4.4vw, 64px)" },
+				{ "slug": "heading-2-md", "name": "Heading 2 (medium-large)", "size": "clamp(40px, 4.6vw, 72px)" },
 				{ "slug": "heading-2-lg", "name": "Heading 2 (large)", "size": "clamp(44px, 5.2vw, 80px)" },
 				{ "slug": "heading-1", "name": "Heading 1 / Hero", "size": "clamp(44px, 6vw, 92px)" }
 			]

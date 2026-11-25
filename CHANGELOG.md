@@ -26,3 +26,7 @@
 ## 0.1.1 — lint pass
 - Changed: theme files use LF endings; `functions.php` block-style registration refactored; pattern headers include `@package`; translators comment for slide label; removed an unused block style registration (`uyai-sticky-header`).
 - Added: copyright notice in `style.css`, `phpcs.xml.dist`, `.gitattributes`.
+
+## 0.1.1 — visual comparison fixes
+- Fixed (matched to the approved design): announcement and header heights, root and section gaps, product card spacing, editorial trio grid and portraits, brand-story heading size/min-height/padding/natural-height image, footer spacing and logo, hero text rhythm, mobile hero controls, ultra-wide story cap.
+- Added: `heading-2-md` font size preset; dev comparison tools (`dev/tools/measure.js`, `diff.js`).

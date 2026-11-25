@@ -17,3 +17,6 @@ Run from the repo root: `phpcs --standard=phpcs.xml.dist`, plus `php -l` on ever
 Theme Check: install the wordpress.org "Theme Check" plugin on the local site, Appearance > Theme Check > UYAI.
 Note: Plugin Check applies to plugins, not themes.
 Keep theme files LF-terminated (WPCS rejects CRLF); `.gitattributes` enforces this on commit.
+
+## Visual comparison
+Serve a read-only copy of the design export (e.g. `node refserver.mjs <folder> ` on port 9600), open it in one tab and the site in another at the same width, run `dev/tools/measure.js` in each (the reference tab posts to the writer's `/mb` mailbox), then `dev/tools/diff.js` on the site tab. See docs/VISUAL-COMPARISON.md.

@@ -16,8 +16,8 @@
 <p class="is-style-uyai-eyebrow has-muted-color has-text-color has-eyebrow-font-size"><?php echo esc_html__( 'The Maison', 'uyai' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"style":{"typography":{"lineHeight":"1.02"}},"fontSize":"heading-2"} -->
-<h2 class="wp-block-heading has-heading-2-font-size" style="line-height:1.02"><?php echo esc_html__( 'Beauty Begins with', 'uyai' ); ?> <em><?php echo esc_html__( 'Confidence', 'uyai' ); ?></em></h2>
+<!-- wp:heading {"style":{"typography":{"lineHeight":"1.02"}},"fontSize":"heading-2-md"} -->
+<h2 class="wp-block-heading has-heading-2-md-font-size" style="line-height:1.02"><?php echo esc_html__( 'Beauty Begins with', 'uyai' ); ?> <em><?php echo esc_html__( 'Confidence', 'uyai' ); ?></em></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"typography":{"lineHeight":"1.8"}},"textColor":"body-soft","fontSize":"lead"} -->

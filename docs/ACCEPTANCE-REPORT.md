@@ -1,13 +1,13 @@
 # Acceptance report (Stage F)
 
-Package: `dist/uyai-0.1.1.zip` (57 files, ~1.0 MB, SHA-256 `cee0a8314e35c57d47d63b94f13e01f52568fb7163b818482c33f190a9bcdd39`; rebuild with `python dev/tools/package.py`, the checksum changes if any file changes).
+Package: `dist/uyai-0.1.1.zip` (57 files, ~1.0 MB, SHA-256 `3379ca6315345c35cf136be4ffc7ad6b7e83d89474c1bec0f8da389977254168`; rebuild with `python dev/tools/package.py`, the checksum changes if any file changes).
 
 Verdict: **release candidate, not signed off.** The theme installs and runs, but several required checks could not be run in this environment. They are listed as blockers below rather than treated as passed.
 
 ## Acceptance criteria (docs/HANDOFF.md section 10)
 | Criterion | Status | Evidence / gap |
 | --- | --- | --- |
-| Faithfully reproduces the approved design | **Partly verified** | Measured values match the design source (spacing, type, header height, content width, hero). Not compared pixel-for-pixel against the reference (render was blocked). Known deviations: contrast tokens, price reveal on fine pointers only, account/cart header text (see KNOWN-LIMITATIONS) |
+| Faithfully reproduces the approved design | **Partly verified** | Measured values match the design source (spacing, type, header height, content width, hero). Layout compared against the rendered reference at five widths: every landmark within 1 px except a few 2 to 7 px text-rhythm differences (docs/VISUAL-COMPARISON.md). Known deviations: contrast tokens, price reveal on fine pointers only, account/cart header text (see KNOWN-LIMITATIONS) |
 | WordPress manages content, WooCommerce manages commerce | Met | Theme holds no business data; products/orders/pages live in core/WooCommerce |
 | Non-technical admin can operate and customise | **Partly verified** | All sections are native blocks/patterns/template parts; a template-part edit via the REST path used by the Site Editor worked and reverted. No human walkthrough of the editor UI |
 | Third-party extensions integrate through supported mechanisms | Not verified | Only WooCommerce core was tested; no extension compatibility run |
@@ -23,7 +23,7 @@ Verdict: **release candidate, not signed off.** The theme installs and runs, but
 3. Supply high-resolution images and confirm image rights (design images are 300 px to 400 px wide).
 4. Keyboard and screen-reader pass; Lighthouse and field Web Vitals on a production-like host.
 5. Test the extensions you actually need (see COMPATIBILITY.md) and registration, lost-password, coupon and error flows.
-6. Pixel comparison against the reference at desktop/tablet/mobile.
+6. ~~Pixel comparison~~ Geometry comparison done at 2560/1440/1024/768/390 (see docs/VISUAL-COMPARISON.md); a per-pixel image diff and non-homepage pages are not covered.
 7. Decisions: font weight trade-off, header text ("Account"/"Bag"), wishlist, newsletter.
 
 ## Deliverables present

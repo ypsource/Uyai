@@ -22,6 +22,13 @@
 .is-style-uyai-hero-slider > .wp-block-cover > .wp-block-cover__inner-container { max-width: 620px; width: 100%; margin: 0; }
 .is-style-uyai-hero-slider > .wp-block-cover .wp-block-cover__image-background { object-position: center 30%; }
 
+/* Slide text rhythm from the design: eyebrow 20, title 22, paragraph 32 */
+.is-style-uyai-hero-slider .wp-block-cover__inner-container > * { margin: 0; }
+.is-style-uyai-hero-slider .wp-block-cover__inner-container > .is-style-uyai-eyebrow { margin-bottom: 20px; line-height: normal; }
+.is-style-uyai-hero-slider .wp-block-cover__inner-container > h1,
+.is-style-uyai-hero-slider .wp-block-cover__inner-container > h2 { margin-bottom: 22px; text-wrap: balance; }
+.is-style-uyai-hero-slider .wp-block-cover__inner-container > p:not(.is-style-uyai-eyebrow) { margin-bottom: 32px; max-width: 460px; text-wrap: pretty; }
+
 /* Enhanced (JS) state */
 .is-style-uyai-hero-slider.is-ready > .wp-block-cover {
 	display: flex;
@@ -81,8 +88,9 @@
 .uyai-hero__bar[aria-current="true"] { background: var(--wp--preset--color--light); }
 
 @media (max-width: 640px) {
-	.uyai-hero__controls { left: var(--wp--preset--spacing--gutter); right: auto; bottom: 18px; }
-	.is-style-uyai-hero-slider > .wp-block-cover { padding-bottom: 88px; }
+	/* Controls wrap below the text, as in the design: 36 padding + 44 controls + 32 gap */
+	.uyai-hero__controls { left: var(--wp--preset--spacing--gutter); right: auto; bottom: 36px; }
+	.is-style-uyai-hero-slider > .wp-block-cover { padding-bottom: 112px; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.is-style-uyai-hero-slider.is-ready > .wp-block-cover,
