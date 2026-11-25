@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const out = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', 'src', 'templates' );
 
-const HDR = `<!-- wp:template-part {"slug":"announcement"} /-->
+const HDR = `<!-- wp:template-part {"slug":"announcement","tagName":"aside"} /-->
 
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 `;

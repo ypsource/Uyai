@@ -41,3 +41,56 @@ Visual-diff vs reference screenshots, tablet/320/2560 widths, Lighthouse/CWV, WP
 | Theme with WooCommerce inactive: home, search, 404 return 200/404, no fatals, WC stylesheet not loaded | Pass |
 | PHP: theme PHP files execute on the site with WP_DEBUG on, no theme notices; `php -l`/PHPCS not run | Partial |
 | Logged-out login/register/lost-password pages, variable product, order-received page, payment failure, out-of-stock, classic cart/checkout shortcodes, coupons, sandbox payment | Not run |
+
+## Stage E results (2026-11-25; theme 0.1.1+, lab environment)
+
+### Code quality
+| Check | Result |
+| --- | --- |
+| ESLint (recommended rules) on `hero-slider.js` | Clean |
+| Stylelint (standard config, stylistic rules relaxed) | 2 substantive findings fixed (duplicate `padding`, deprecated `clip`); remaining output was formatting style only (single-line rule blocks, `rgba` notation) and was not changed |
+| `theme.json` / JS syntax | Valid |
+| Security grep of theme PHP (superglobals, eval, unserialize, remote calls, direct SQL) | None present; outputs escaped (`esc_url`, `esc_html__`, `esc_attr__`); no state-changing endpoints, so no nonces/capabilities needed |
+| PHP lint, PHPCS/WPCS, Theme Check, Plugin Check | **Not run** (no PHP CLI in this environment; the CLI's `php` command did not accept a script path) |
+
+### Accessibility (axe-core 4.x, WCAG 2.0/2.1/2.2 A+AA + best-practice, desktop 1440)
+Pages: home, shop, product, cart, checkout, My Account (logged in and out), 404.
+| Finding | Source | Action |
+| --- | --- | --- |
+| Announcement bar outside a landmark | Theme | Fixed (`aside`) |
+| Two unlabeled search landmarks on 404/search | Theme | Fixed (distinct label) |
+| Password toggle target 22px (< 24px, SC 2.5.8) | WooCommerce core markup | Mitigated in CSS |
+| `aria-hidden-focus` on `.wc-block-mini-cart__drawer` | WooCommerce core | Reported, not ours |
+| `region` for WordPress skip link; dev "coming soon" banner | WordPress core / dev environment | Not ours |
+Colour contrast: no axe contrast violations on the tested pages (text over hero photos is not measurable by axe).
+Manual: hero controls are real buttons with labels, hidden slides are `inert`, autoplay respects reduced motion and has a pause button (verified in code and by DOM check). **No screen-reader pass and no full keyboard walkthrough yet.**
+
+### Responsive (no horizontal overflow at 320, 768, 1024, 1280, 1440, 2560)
+- Nav switches at 1000px as designed (hamburger at 768, full nav at 1024).
+- Found and fixed: content width was 1480px above ~1590px viewports; the design's content box is 1368px (1480 minus gutters). Header, grids, hero text and footer now share the same left edge (588px at 2560).
+- Found and fixed: footer group had lost its constrained layout (content ran edge to edge).
+- Found and fixed: My Account layout broken on desktop (WooCommerce clearfix pseudo-elements became grid cells; notices wrapper took a column).
+
+### Commerce flows (WooCommerce 11.3.1, built-in Cash on Delivery only; no card gateway, no real payment)
+| Flow | Result |
+| --- | --- |
+| Guest checkout (blocks): form, shipping rate, COD, place order → order-received page | Pass |
+| Variable product: Add to cart disabled until a length is chosen; price updates | Pass |
+| Out-of-stock product page shows stock state | Pass (text present; cart-button state not separately asserted) |
+| Sale product shows strikethrough price and sale badge in shop | Pass |
+| Logged-out login page render and axe | Pass |
+| Registration form, lost-password, coupon application, payment failure, checkout validation errors, refunds, downloadable/grouped/external products, classic shortcode cart/checkout | **Not run** |
+| Theme switch data survival | **Not verified** (the activation request did not switch themes; products/orders/pages live in WooCommerce/core tables, not the theme, by design) |
+
+### No-code acceptance (partial)
+Edited the Announcement template part through the REST API (the same save path the Site Editor uses): change appeared on the front end; deleting the customisation restored the theme default. Homepage editing was validated structurally (all blocks valid in the editor). **No human walkthrough of the Site Editor UI was done.**
+
+### Performance (lab only: Playground/WASM PHP, ~2.1 s TTFB, so absolute timings are not representative)
+| Metric | Result |
+| --- | --- |
+| Third-party hosts contacted | 0 |
+| CLS (home) | 0.0005 |
+| LCP element | `hero-1.webp` (render ≈120 ms after first byte; total dominated by server time) |
+| Requests on home | 40 (CSS 11 files ≈216 KB, JS 15 files ≈214 KB, images ≈300 KB, fonts ≈307 KB) |
+| Fixed | First slide now `fetchpriority=high`; slides 2–3 lazy; two above-the-fold fonts preloaded |
+Notes: most CSS/JS is WordPress and WooCommerce core. Theme-owned CSS is three small files; theme JS is one 5 KB file loaded only with the slider. Fonts are the heaviest theme asset (Newsreader with optical-size axis, normal 132 KB + italic 147 KB); dropping the optical-size axis or the italic would save 80–150 KB at a small fidelity cost (decision pending). Lighthouse and field Web Vitals were **not** measured.

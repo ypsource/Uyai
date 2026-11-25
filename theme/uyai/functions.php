@@ -70,6 +70,7 @@ function uyai_maybe_enqueue_slider( $content, $block ) {
 	if ( ! empty( $block['attrs']['className'] ) && false !== strpos( $block['attrs']['className'], 'is-style-uyai-hero-slider' ) ) {
 		wp_enqueue_style( 'uyai-hero-slider' );
 		wp_enqueue_script( 'uyai-hero-slider' );
+		$content = uyai_prioritise_hero_images( $content );
 		wp_localize_script(
 			'uyai-hero-slider',
 			'uyaiHeroSlider',
@@ -120,3 +121,42 @@ function uyai_register_pattern_categories() {
 	}
 }
 add_action( 'init', 'uyai_register_pattern_categories' );
+
+/**
+ * LCP: the first slide image loads eagerly with high priority; later slides are lazy.
+ * Images added from the Media Library carry width/height so core handles them too;
+ * this covers bundled/demo images and keeps the first slide deterministic.
+ *
+ * @param string $html Rendered slider markup.
+ * @return string
+ */
+function uyai_prioritise_hero_images( $html ) {
+	$processor = new WP_HTML_Tag_Processor( $html );
+	$first     = true;
+	while ( $processor->next_tag( array( 'tag_name' => 'img', 'class_name' => 'wp-block-cover__image-background' ) ) ) {
+		if ( $first ) {
+			$processor->remove_attribute( 'loading' );
+			$processor->set_attribute( 'fetchpriority', 'high' );
+			$processor->set_attribute( 'decoding', 'async' );
+			$first = false;
+		} else {
+			$processor->set_attribute( 'loading', 'lazy' );
+			$processor->set_attribute( 'decoding', 'async' );
+		}
+	}
+	return $processor->get_updated_html();
+}
+
+/**
+ * Preload the two fonts used above the fold (normal Newsreader + Hanken Grotesk).
+ */
+function uyai_preload_fonts() {
+	foreach ( array( 'newsreader-latin-opsz-normal.woff2', 'hanken-grotesk-latin-wght-normal.woff2' ) as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "
+",
+			esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) )
+		);
+	}
+}
+add_action( 'wp_head', 'uyai_preload_fonts', 1 );

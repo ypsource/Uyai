@@ -13,3 +13,8 @@
 - Added: WooCommerce templates (shop/archive, search results, single product, cart, checkout, order confirmation) using the theme header/footer; conditional `woocommerce.css` for buttons, forms, notices, cart/checkout, mini-cart, account, order received.
 - Added: patterns — promo banner, testimonials, FAQ, call to action, journal, contact details. Semantic error/success colours.
 - Fixed: section spacing presets were overridden by WordPress defaults (`defaultSpacingSizes: false`); header child margins; announcement font size; cart product-name style.
+
+## 0.1.1-dev — Stage E fixes (unreleased)
+- Fixed: content width now 1368px (design content box) so header, grids, hero and footer align on wide screens.
+- Fixed: footer layout, My Account grid layout, announcement landmark, unique search landmarks, password-toggle target size.
+- Added: first hero image `fetchpriority=high` and lazy later slides; preload of above-the-fold fonts.

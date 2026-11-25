@@ -58,6 +58,7 @@ const server = http.createServer( ( req, res ) => {
 		res.setHeader( 'content-type', 'application/json' );
 		return res.end( JSON.stringify( out ) );
 	}
+	if ( req.url === '/axe' ) { res.setHeader( 'content-type', 'text/javascript' ); return res.end( fs.readFileSync( process.env.AXE_PATH ) ); }
 	if ( req.url === '/seed' ) { res.setHeader( 'content-type', 'text/javascript' ); return res.end( fs.readFileSync( path.join( root, 'dev', 'tools', 'seed.js' ) ) ); }
 	if ( req.url === '/out' && req.method === 'POST' ) {
 		let b = '';

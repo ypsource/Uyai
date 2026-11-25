@@ -179,7 +179,15 @@
 .wc-block-mini-cart__empty-cart-wrapper .wp-block-heading { font-family: var(--wp--preset--font-family--serif); font-weight: 300; }
 
 /* ---------- Account (classic markup) ---------- */
-.woocommerce-account .woocommerce { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.woocommerce-account .woocommerce::before, .woocommerce-account .woocommerce::after,
+.woocommerce-account .u-columns::before, .woocommerce-account .u-columns::after,
+.woocommerce-account .woocommerce-Addresses::before, .woocommerce-account .woocommerce-Addresses::after { display: none; } /* clearfix pseudo-elements become grid items */
+.woocommerce-account .woocommerce-MyAccount-navigation, .woocommerce-account .woocommerce-MyAccount-content { float: none; width: auto; }
+.woocommerce-account .woocommerce { width: 100%; max-width: none; display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.woocommerce-account .woocommerce > .woocommerce-notices-wrapper,
+.woocommerce-account .woocommerce > .woocommerce-message,
+.woocommerce-account .woocommerce > .woocommerce-error,
+.woocommerce-account .woocommerce > .woocommerce-info { grid-column: 1 / -1; }
 .woocommerce-MyAccount-navigation ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--wp--preset--color--line); }
 .woocommerce-MyAccount-navigation li { border-bottom: 1px solid var(--wp--preset--color--line); }
 .woocommerce-MyAccount-navigation li a { display: block; padding: 14px 0; font-size: var(--wp--preset--font-size--label); letter-spacing: var(--wp--custom--letter-spacing--label); text-transform: uppercase; }
@@ -213,7 +221,7 @@
 }
 
 /* ---------- Order received ---------- */
-.woocommerce-order-overview { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 24px 48px; border: 1px solid var(--wp--preset--color--line); padding: 24px; margin: 0 0 32px; }
+.woocommerce-order-overview { list-style: none; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px 48px; border: 1px solid var(--wp--preset--color--line); margin: 0 0 32px; }
 .woocommerce-order-overview li { font-size: var(--wp--preset--font-size--eyebrow); letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
 .woocommerce-order-overview li strong { display: block; margin-top: 6px; font-size: var(--wp--preset--font-size--body); letter-spacing: 0; text-transform: none; color: var(--wp--preset--color--ink); font-weight: 400; }
 .wc-block-order-confirmation-status { font-family: var(--wp--preset--font-family--serif); font-weight: 300; }
@@ -229,3 +237,6 @@
 
 /* Variation / attribute swatches from extensions inherit colour tokens */
 .woocommerce .variations select { background-color: transparent; }
+
+/* WCAG 2.2 target size (SC 2.5.8) for the core password-visibility toggle */
+.woocommerce .show-password-input, .woocommerce-page .show-password-input { min-width: 24px; min-height: 24px; }

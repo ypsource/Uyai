@@ -14,7 +14,7 @@
 	min-height: 0 !important;
 	height: 100%;
 	align-items: flex-end;
-	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100vw - 1480px) / 2 + var(--wp--preset--spacing--gutter)));
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - 1480px) / 2 + var(--wp--preset--spacing--gutter)));
 	padding-bottom: clamp(36px, 5vw, 64px);
 	margin: 0;
 }
@@ -39,7 +39,7 @@
 
 .uyai-hero__controls {
 	position: absolute;
-	right: max(var(--wp--preset--spacing--gutter), calc((100vw - 1480px) / 2 + var(--wp--preset--spacing--gutter)));
+	right: max(var(--wp--preset--spacing--gutter), calc((100% - 1480px) / 2 + var(--wp--preset--spacing--gutter)));
 	bottom: clamp(36px, 5vw, 64px);
 	z-index: 3;
 	display: flex;
