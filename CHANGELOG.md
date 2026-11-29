@@ -48,3 +48,10 @@
 - Changed: cart (breadcrumb, "Your bag" title, sand order-summary panel, 4:5 line-item images, bordered quantity stepper, sand empty state), checkout (minimal header part with Back to bag / logo / Secure checkout, sand summary panel, sand selected shipping and payment options, 52 px fields, 56 px place-order button). Order confirmation uses the minimal header too.
 - Added: free-shipping progress bar above the cart (`assets/js/free-shipping.js`, about 2 KB, reads the Blocks cart store and the minimum from the store's free-shipping method; adds nothing if no minimum is set).
 - Added: template part `header-checkout`; cross-sell heading reads "Finish the look".
+
+## 0.2.0-dev - Design v3, stage 4: Product page and bag drawer (unreleased)
+- Changed: single product template: breadcrumb, gallery with side thumbnails (below at narrow widths), buy panel (category and type line, 56 px title, price and duties note, short description), native Add to Cart with Options block (variation chips as pills), add-on fields styled as pills, "Add to bag" button and availability line, store-wide shipping note, accordion (core Details blocks: About this piece uses the product description), promise strip, product details and reviews, "You may also like".
+- Added: size guide dialog (native dialog element, opened from a link under the options); mobile buy bar; add to bag without page reload; bag drawer opens after adding (Mini-Cart "open drawer" behaviour) with the free-shipping bar inside.
+- Added: `assets/js/product.js` (about 2 KB, product pages only); free-shipping bar now also works on pages without the cart data store.
+- Changed: "Add to cart" reads "Add to bag" on the front end.
+- Dev: `dev/tools/seed-variable.js` builds the 36-variation demo wig and its add-ons.

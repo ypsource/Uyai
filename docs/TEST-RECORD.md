@@ -157,3 +157,19 @@ Not verified: filter overlay open/close with keyboard, sorting dropdown results,
 | axe-core on cart (theme-owned): 0 findings; 2 WooCommerce skeleton-loader aria findings seen while prices were loading, not ours | Pass |
 | ESLint on free-shipping.js, PHPCS and php -l on functions.php | Pass after adding the wp global comment |
 Not verified: checkout on mobile and tablet, checkout validation errors with the new styles, coupon flow, axe on checkout and order received, real payment gateway, cross-sells with several products, shipping bar with a multi-currency plugin.
+
+## Design v3, stage 4: Product page (2026-11-29)
+Lab: demo wig as a variable product (36 variations, 26 in and 13x4 lace made to order) with Advanced Product Fields add-ons Cap size and Colour.
+| Check | Result |
+| --- | --- |
+| Desktop 1440: gallery with 4 thumbnails at the side, buy panel, accordion, promise strip, product details | Pass |
+| Selecting Length 18 + Lace 4x4 + Density 150: price updates from range to $309 (249 + 30 + 0 + 30), variation ID set | Pass |
+| Add without Cap size and Colour: blocked by validation, nothing added | Pass (native browser message) |
+| Add with all options: added without page reload, bag count and drawer title update, drawer opens | Pass |
+| Free-shipping bar in the drawer on a product page (cart data store not present): "unlocked", 100 percent | Pass |
+| Size guide dialog opens with focus inside, closes with the close button | Pass (focus return depends on a real click) |
+| Mobile 390: no horizontal overflow; buy bar hidden at the top, shown after scrolling past the button, hidden again at the top | Pass |
+| Cart item data for add-ons in the Store API | Fail: empty (see ADR-025) |
+| axe-core: 4 groups of findings; fixed contrast of the disabled button and the details tab link, and the card category link target size; remaining two are WooCommerce markup | Mixed |
+| php -l, PHPCS, ESLint on the new scripts | Pass |
+Not verified: keyboard-only walk through the page, variation images, out-of-stock and made-to-order states visually, the drawer visuals at rest (the lab browser captured it mid-animation), tablet width, WooPayments switcher.

@@ -2,58 +2,129 @@
 
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:woocommerce/breadcrumbs {"align":"wide"} /-->
+<!-- wp:group {"tagName":"main","align":"full","className":"uyai-product","style":{"spacing":{"padding":{"top":"24px","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull uyai-product" style="padding-top:24px;padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:woocommerce/breadcrumbs {"align":"wide"} /-->
 
-<!-- wp:woocommerce/store-notices /-->
+<!-- wp:woocommerce/store-notices {"align":"wide"} /-->
 
-<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"clamp(32px,5vw,80px)"},"margin":{"top":"var:preset|spacing|40"}}}} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"width":"55%"} -->
-<div class="wp-block-column" style="flex-basis:55%"><!-- wp:woocommerce/product-image-gallery /--></div>
-<!-- /wp:column -->
+<!-- wp:group {"align":"wide","className":"uyai-product__top","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide uyai-product__top"><!-- wp:group {"className":"uyai-product__gallery","layout":{"type":"default"}} -->
+<div class="wp-block-group uyai-product__gallery"><!-- wp:woocommerce/product-image-gallery /--></div>
+<!-- /wp:group -->
 
-<!-- wp:column {"width":"45%","style":{"spacing":{"blockGap":"20px"}}} -->
-<div class="wp-block-column" style="flex-basis:45%"><!-- wp:post-terms {"term":"product_cat","separator":" / ","className":"is-style-uyai-eyebrow","textColor":"muted","fontSize":"eyebrow"} /-->
+<!-- wp:group {"className":"uyai-product__buy","layout":{"type":"default"}} -->
+<div class="wp-block-group uyai-product__buy"><!-- wp:group {"className":"uyai-product__intro","layout":{"type":"default"}} -->
+<div class="wp-block-group uyai-product__intro"><!-- wp:group {"className":"uyai-card-type uyai-product__eyebrow","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group uyai-card-type uyai-product__eyebrow"><!-- wp:post-terms {"term":"product_cat","fontSize":"eyebrow"} /-->
 
-<!-- wp:post-title {"level":1,"fontSize":"heading-3","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
+<!-- wp:post-terms {"term":"pa_product-type","fontSize":"eyebrow"} /--></div>
+<!-- /wp:group -->
 
-<!-- wp:woocommerce/product-rating /-->
+<!-- wp:post-title {"level":1,"style":{"typography":{"fontSize":"clamp(36px, 4vw, 56px)"}},"__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
 
-<!-- wp:woocommerce/product-price {"fontSize":"product"} /-->
+<!-- wp:group {"className":"uyai-product__pricing","layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group uyai-product__pricing"><!-- wp:woocommerce/product-price {"fontSize":"product"} /-->
 
-<!-- wp:post-excerpt {"__woocommerceNamespace":"woocommerce/product-query/product-summary","excerptLength":100} /-->
+<!-- wp:paragraph {"className":"uyai-product__note","fontSize":"small"} -->
+<p class="uyai-product__note has-small-font-size">Duties and delivery confirmed at checkout</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
-<!-- wp:woocommerce/add-to-cart-form /-->
+<!-- wp:post-excerpt {"__woocommerceNamespace":"woocommerce/product-query/product-summary","excerptLength":100} /--></div>
+<!-- /wp:group -->
 
-<!-- wp:woocommerce/product-meta -->
-<div class="wp-block-woocommerce-product-meta"><!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"4px"}},"fontSize":"small"} -->
-<div class="wp-block-group has-small-font-size"><!-- wp:woocommerce/product-sku /-->
+<!-- wp:woocommerce/add-to-cart-with-options /-->
 
-<!-- wp:post-terms {"term":"product_cat","prefix":"Category: "} /-->
+<!-- wp:html -->
+<div class="uyai-size-guide">
+<button type="button" class="uyai-link-btn" data-uyai-dialog="uyai-size-guide">How to measure your cap size</button>
+<dialog id="uyai-size-guide" class="uyai-dialog" aria-labelledby="uyai-size-guide-title">
+<div class="uyai-dialog__head"><h2 id="uyai-size-guide-title">How to measure your cap size</h2><button type="button" class="uyai-dialog__close" data-uyai-close aria-label="Close">&times;</button></div>
+<p>Using a soft tape measure, start at your hairline at the front. Go around the back of your head, just above the ears, and return to where you started. Keep it snug, not tight.</p>
+<table><thead><tr><th scope="col">Size</th><th scope="col">Circumference</th></tr></thead><tbody><tr><td>Small</td><td>21 to 21.5 in</td></tr><tr><td>Medium</td><td>22 to 22.5 in</td></tr><tr><td>Large</td><td>23 in and above</td></tr></tbody></table>
+<p>Between sizes? Choose the larger and use the adjustable straps.</p>
+</dialog>
+</div>
+<!-- /wp:html -->
 
-<!-- wp:post-terms {"term":"product_tag","prefix":"Tags: "} /--></div>
+<!-- wp:paragraph {"className":"uyai-product__ship","fontSize":"small"} -->
+<p class="uyai-product__ship has-small-font-size">Complimentary shipping on orders over $350.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"uyai-product__accordion","layout":{"type":"default"}} -->
+<div class="wp-block-group uyai-product__accordion"><!-- wp:details {"showContent":true} -->
+<details class="wp-block-details" open><summary>About this piece</summary><!-- wp:post-content /--></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Sourcing &amp; craftsmanship</summary><!-- wp:paragraph -->
+<p>Every piece is inspected by hand before it ships. Replace this text with your sourcing details.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Care</summary><!-- wp:paragraph -->
+<p>Wash with a sulphate-free shampoo in cool water, detangle gently from the ends up, and air dry. Use a heat protectant below 180°C. Store on a stand or in the box provided.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Delivery &amp; returns</summary><!-- wp:paragraph -->
+<p>Replace this text with your delivery times and returns policy. Final delivery cost and timing are shown at checkout.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
 <!-- /wp:group --></div>
-<!-- /wp:woocommerce/product-meta --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
-<!-- wp:woocommerce/product-details {"align":"wide","className":"is-style-minimal"} /-->
+<!-- wp:group {"align":"wide","className":"uyai-product__promise","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignwide uyai-product__promise"><!-- wp:paragraph {"fontSize":"label"} -->
+<p class="has-label-font-size">100% human hair</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:woocommerce/product-collection {"align":"wide","queryId":0,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/related","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"uyai-product-collection","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-woocommerce-product-collection alignwide uyai-product-collection"><!-- wp:heading {"fontSize":"heading-3"} -->
+<!-- wp:paragraph {"fontSize":"label"} -->
+<p class="has-label-font-size">Hand-finished</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"label"} -->
+<p class="has-label-font-size">Worldwide shipping</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"label"} -->
+<p class="has-label-font-size">Care guide with every piece</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:woocommerce/product-details {"align":"wide","className":"is-style-minimal uyai-product__details"} /-->
+
+<!-- wp:woocommerce/product-collection {"align":"wide","queryId":0,"query":{"perPage":3,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/related","hideControls":["inherit","order","filterable"],"queryContextIncludes":["collection"],"className":"uyai-product-collection uyai-product__related"} -->
+<div class="wp-block-woocommerce-product-collection alignwide uyai-product-collection uyai-product__related"><!-- wp:heading {"fontSize":"heading-3"} -->
 <h2 class="wp-block-heading has-heading-3-font-size">You may also like</h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","aspectRatio":"3/4"} -->
+<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","aspectRatio":"4/5"} -->
 <!-- wp:woocommerce/product-sale-badge {"align":"right"} /-->
 <!-- /wp:woocommerce/product-image -->
+
+<!-- wp:group {"className":"uyai-card-type","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group uyai-card-type"><!-- wp:post-terms {"term":"product_cat","fontSize":"eyebrow"} /-->
+
+<!-- wp:post-terms {"term":"pa_product-type","fontSize":"eyebrow"} /--></div>
+<!-- /wp:group -->
 
 <!-- wp:post-title {"level":3,"isLink":true,"fontSize":"product","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
 
 <!-- wp:woocommerce/product-price {"fontSize":"caption"} /-->
 <!-- /wp:woocommerce/product-template --></div>
-<!-- /wp:woocommerce/product-collection --></main>
+<!-- /wp:woocommerce/product-collection -->
+
+<!-- wp:html -->
+<div class="uyai-buybar" hidden>
+<div class="uyai-buybar__info"><span class="uyai-buybar__title"></span><span class="uyai-buybar__price"></span></div>
+<button type="button" class="wp-element-button uyai-buybar__btn" data-uyai-buy>Add to bag</button>
+</div>
+<!-- /wp:html --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

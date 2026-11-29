@@ -54,6 +54,18 @@ function uyai_enqueue_assets() {
 	if ( class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_style( 'uyai-woocommerce', get_theme_file_uri( 'assets/css/woocommerce.css' ), array( 'uyai-theme' ), uyai_asset_ver( 'assets/css/woocommerce.css' ) );
 	}
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		wp_enqueue_script(
+			'uyai-product',
+			get_theme_file_uri( 'assets/js/product.js' ),
+			array(),
+			uyai_asset_ver( 'assets/js/product.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
 	wp_register_style( 'uyai-hero-slider', get_theme_file_uri( 'assets/css/hero-slider.css' ), array( 'uyai-theme' ), uyai_asset_ver( 'assets/css/hero-slider.css' ) );
 	wp_register_script(
 		'uyai-hero-slider',
@@ -96,6 +108,9 @@ function uyai_stock_wording( $translation, $text, $domain ) {
 	}
 	if ( 'On backorder' === $text ) {
 		return __( 'Made to order', 'uyai' );
+	}
+	if ( 'Add to cart' === $text ) {
+		return __( 'Add to bag', 'uyai' );
 	}
 	if ( 'You may be interested in…' === $text ) {
 		return __( 'Finish the look', 'uyai' );
@@ -164,6 +179,7 @@ function uyai_enqueue_free_shipping( $content ) {
 		'uyaiShip',
 		array(
 			'min'      => $min,
+			'cartUrl'  => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
 			/* translators: %s: amount still needed, formatted with currency. */
 			'away'     => __( 'You are %s away from complimentary shipping.', 'uyai' ),
 			'unlocked' => __( 'You have unlocked complimentary shipping.', 'uyai' ),

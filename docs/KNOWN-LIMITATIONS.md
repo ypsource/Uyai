@@ -31,3 +31,14 @@
 - WooCommerce hides the header Bag link on the cart and checkout pages (block behaviour).
 - Checkout fields follow WooCommerce's address form (country first, state list), not the design's fixed field order. Card fields are always the gateway's own hosted fields.
 - The design's checkout confirmation ("Thank you, name") is WooCommerce's "Order received" page with its own wording.
+
+## Product page (design v3 stage 4)
+- **Add-ons in the cart (open issue):** with the free Advanced Product Fields plugin, Cap size and Colour are required and validated on the product page and saved to the order, but the Cart and Checkout blocks do not list them (the plugin only prints them on classic cart pages). Options: try another add-ons plugin that supports the Store API, make Cap size a variation attribute (108 variations per wig, no plugin), or accept it and confirm sizes in the order email. Needs an owner decision.
+- Price change on each pill ("+$60") is not shown; WooCommerce's chips show the option only. The selected variation price updates the main price.
+- Colour options are text pills, not round swatches.
+- Native browser validation (not a styled inline alert) appears when Cap size or Colour is missing.
+- The price line shows a range ("$249 - $459") until all options are chosen.
+- "How to measure" is a link under the options rather than beside the Cap size label (the label is printed by the add-ons plugin).
+- The design's separate Reviews section is WooCommerce's Product Details block (Additional information and Reviews tabs).
+- The bag drawer title and buttons use WooCommerce wording ("Your cart", "View cart").
+- axe findings that belong to WooCommerce markup: variation selector role structure (radiogroup inside a list), drawer focusable content while closed.
