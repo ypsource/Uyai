@@ -183,3 +183,14 @@ Not verified: keyboard-only walk through the page, variation images, out-of-stoc
 | Package `dist/uyai-0.2.0.zip` (61 files, SHA-256 `4aa97e522fc96deb10ef8b807363f1913a148577c3766f91bd63086a610561ad`) | Built |
 | Clean install of the 0.2.0 ZIP (built before the last CSS-only contrast fixes) into a fresh WordPress + WooCommerce: theme active, home, shop, cart, checkout and account 200, missing page 404, new assets served, no theme entries in the debug log | Pass |
 Not run for 0.2.0: Theme Check plugin (last run on 0.1.1), logged-in template validity on the clean install, full keyboard and screen-reader pass, Lighthouse, real PHP/MySQL host, real payment gateway, WooPayments, Playwright-style visual diff against the new reference pages (the Shop, Product, Cart and Checkout designs were compared by eye and by measured layout formulas only).
+
+## Add-ons plugin re-test: Flexible Product Fields (2026-11-29)
+Code review of seven free add-ons plugins for Store API item data, then a lab test of the most suitable one. Advanced Product Fields was replaced by Flexible Product Fields 2.14.9 on the demo wig (Cap size and Colour as required radio fields).
+| Check | Result |
+| --- | --- |
+| Fields render on the block product page as pills (new CSS) | Pass |
+| Add with all options chosen, no page reload | Pass |
+| Store API cart item data lists "Cap size: Medium" and "Colour: Dark Brown" | Pass |
+| Cart block shows "Cap size: Medium / Colour: Dark Brown" beside Length, Lace, Density | Pass |
+| Add without Cap size and Colour: nothing added (cart count unchanged), WooCommerce error banner "Cap size is required field. Colour is required field." | Pass |
+Not verified: the add-on selections in the Checkout block and in order emails, mobile layout of the pills, the paid tier, and the other plugins at runtime.

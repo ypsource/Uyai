@@ -18,7 +18,8 @@ Status key: **Tested** (run in the lab), **Expected** (uses supported APIs, unte
 | --- | --- | --- |
 | Product Filters blocks (WooCommerce 11.3.1) | Tested | Shop sidebar; filtering by product type and clear button verified |
 | Add to Cart with Options block + classic add-to-cart hooks | Tested | Variation chips; add-on plugin fields render and validate |
-| Advanced Product Fields (free), 1.7.5 | **Partly compatible** | Fields render, validate and save to the order. Selections are not listed in the Cart/Checkout blocks (plugin limitation, see KNOWN-LIMITATIONS). Decision pending |
-| Other free add-ons plugins (Product Addons for WooCommerce, Extra Product Options, PPOM, Flexible Product Fields) | Not tested | Check Cart/Checkout block support before choosing |
+| Flexible Product Fields (free), 2.14.9 | **Tested, compatible** | Radio fields render as pills, required validation works, selections appear in the Cart block (Store API item data) and are saved to the order |
+| Advanced Product Fields (free), 1.7.5 | Tested, **not recommended** | Renders and validates, but does not show selections in the Cart/Checkout blocks |
+| Other free add-ons plugins (Product Addons for WooCommerce, Extra Product Options, PPOM, YITH) | Code reviewed only | Product Addons (Acowebs), PPOM and YITH have no cart-page gating in their item-data code; Extra Product Options and Product Addons (WowAddons) gate on `is_cart()` or `is_checkout()` and likely hit the same issue. Not run |
 | WooPayments Multi-Currency | Not tested (not installed in the lab) | The announcement bar holds the switcher block; check your country is supported first |
 | Free-shipping bar with multi-currency | Not supported | Threshold is in the store base currency |

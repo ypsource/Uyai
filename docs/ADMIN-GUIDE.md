@@ -18,6 +18,6 @@ All of this is done in the WordPress admin. Nothing needs HTML, CSS or PHP.
 - **Shop filters:** Products > Attributes: create **Product type** (slug `product-type`) and **Lace** (slug `lace`) with "Enable archives" ticked, add terms, and set them on each product. Collections are the categories **Essentials** and **Premium**.
 - **Ready to ship / Made to order:** a product in stock reads "Ready to ship"; allow backorders and set stock status "On backorder" for "Made to order" (per variation for variable products).
 - **Free-shipping bar:** add a Free shipping method with a minimum amount under WooCommerce > Settings > Shipping.
-- **Wigs with options:** make the wig a Variable product with attributes Length, Lace and Density (36 variations). Cap size and Colour are fields from your add-ons plugin.
+- **Wigs with options:** make the wig a Variable product with attributes Length, Lace and Density (36 variations). Cap size and Colour are fields from the Flexible Product Fields plugin: install it, then Products > Flexible Product Fields > Add new, add two Radio fields (tick Required) and assign the group to the product.
 - **Product page text:** the accordion, shipping note and size guide are blocks in Appearance > Editor > Templates > Single Product. "About this piece" shows the product description.
 - **Cart and checkout labels:** edit the page "Your bag" and the Checkout page in the editor (select a block to change its label).

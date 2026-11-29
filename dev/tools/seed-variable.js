@@ -1,7 +1,7 @@
 // Dev-only: turns the demo "Body Wave Human Hair Wig" into a variable product (Length x Lace x Density = 36 variations)
-// and attaches two required add-on fields (Cap size, Colour) with Advanced Product Fields.
+// and attaches two required add-on fields (Cap size, Colour) with Flexible Product Fields.
 // Run in a block-editor page (wp-admin/post-new.php?post_type=page) after seed.js, with the plugin
-// "advanced-product-fields-for-woocommerce" active. Prices: base 249 plus length, lace and density steps.
+// "flexible-product-fields" active. Prices: base 249 plus length, lace and density steps.
 ( async () => {
 	const H = { 'X-WP-Nonce': wpApiSettings.nonce, 'Content-Type': 'application/json' };
 	const api = async ( m, p, b ) => {
@@ -38,13 +38,20 @@
 		create.push( { regular_price: String( 249 + L[ l ] + C[ c ] + D[ d ] ), manage_stock: false, stock_status: mto ? 'onbackorder' : 'instock', backorders: mto ? 'notify' : 'no', attributes: [ { id: lenId, option: l }, { id: laceId, option: c }, { id: denId, option: d } ] } );
 	}
 	for ( let i = 0; i < create.length; i += 18 ) await api( 'POST', '/wc/v3/products/' + id + '/variations/batch', { create: create.slice( i, i + 18 ) } );
-	// Add-ons (stored by the plugin as product meta). Price-neutral.
-	const ch = ( slug, label ) => ( { slug, label, selected: false, pricing_type: 'fixed', pricing_amount: 0 } );
-	const f = ( fid, label, choices ) => ( { id: fid, label, description: '', type: 'radio', required: true, class: '', width: 100, options: { choices }, conditionals: [], pricing: { type: 'fixed', amount: 0, enabled: false } } );
-	const fg = { id: 'p_' + id, type: 'wapf_product', layout: { labels_position: 'above', instructions_position: 'field', mark_required: true }, rule_groups: [], fields: [
-		f( 'f_cap', 'Cap size', [ ch( 'small', 'Small' ), ch( 'medium', 'Medium' ), ch( 'large', 'Large' ) ] ),
-		f( 'f_col', 'Colour', [ ch( 'natural-black', 'Natural Black' ), ch( 'dark-brown', 'Dark Brown' ), ch( 'honey-blonde', 'Honey Blonde' ) ] ),
-	] };
-	await api( 'PUT', '/wc/v3/products/' + id, { meta_data: [ { key: '_wapf_fieldgroup', value: fg } ] } );
+	// Add-ons with Flexible Product Fields: create one fields group through its own admin form (plugin must be active).
+	const html = await ( await fetch( '/wp-admin/post-new.php?post_type=fpf_fields' ) ).text();
+	const form = new DOMParser().parseFromString( html, 'text/html' ).querySelector( 'form#post' );
+	const fd = new URLSearchParams();
+	form.querySelectorAll( 'input[type=hidden]' ).forEach( ( el ) => el.name && fd.set( el.name, el.value ) );
+	fd.set( 'post_title', 'Wig options' );
+	fd.set( 'post_status', 'publish' );
+	fd.set( 'publish', 'Publish' );
+	const radio = ( fid, title, opts ) => ( { id: fid, type: 'radio', title, required: '1', priority: '0', options: opts.map( ( [ value, label ] ) => ( { value, label } ) ) } );
+	fd.set( 'fpf_fields', JSON.stringify( [
+		radio( 'cap_size', 'Cap size', [ [ 'small', 'Small' ], [ 'medium', 'Medium' ], [ 'large', 'Large' ] ] ),
+		radio( 'colour', 'Colour', [ [ 'natural-black', 'Natural Black' ], [ 'dark-brown', 'Dark Brown' ], [ 'honey-blonde', 'Honey Blonde' ] ] ),
+	] ) );
+	fd.set( 'fpf_settings', JSON.stringify( { section: 'woocommerce_before_add_to_cart_button', assign_to: 'product', product_id: [ id ] } ) );
+	await fetch( '/wp-admin/post.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd.toString() } );
 	window.__seededVariable = id;
 } )();

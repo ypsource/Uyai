@@ -35,7 +35,7 @@ Not produced: separate WooCommerce store-management guide beyond ADMIN-GUIDE; mi
 Package: `dist/uyai-0.2.0.zip` (61 files, about 1.05 MB, SHA-256 `4aa97e522fc96deb10ef8b807363f1913a148577c3766f91bd63086a610561ad`). Verdict unchanged: **release candidate, not signed off**.
 Delivered: header and footer from v3, motion, Shop with native filters, Cart, Checkout with minimal header, free-shipping bar, Product page with pills, add-ons, size guide, mobile buy bar and bag drawer.
 New or changed open items:
-1. **Add-ons in the cart:** the trialled free plugin does not show Cap size and Colour in the Cart/Checkout blocks (ADR-025). Owner decision needed.
+1. ~~Add-ons in the cart~~ Resolved: Flexible Product Fields shows Cap size and Colour in the Cart block (ADR-025). Re-test on your real host.
 2. WooPayments Multi-Currency not installed or tested; confirm your country is supported and that WooPayments is your gateway.
 3. Per-pill price change ("+$60"), round colour swatches, inline validation alert and some WooCommerce wording differ from the design (KNOWN-LIMITATIONS).
 4. Theme Check, keyboard and screen-reader pass, Lighthouse, real host and gateway testing still to do; v3 pages were not image-diffed against the reference.

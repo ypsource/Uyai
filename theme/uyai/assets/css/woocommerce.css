@@ -616,3 +616,34 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 .uyai-product__details .tabs a,
 .uyai-product__details a[href^="#tab-"] { color: var(--wp--preset--color--body-soft); opacity: 1; }
 .uyai-product__details .tabs li { opacity: 1 !important; }
+
+/* Add-on fields from Flexible Product Fields (Cap size, Colour): option pills */
+.uyai-product .fpf-fields { display: flex; flex-direction: column; gap: 28px; margin: 0 0 28px; }
+.uyai-product .fpf-field { margin: 0; }
+.uyai-product .fpf-field fieldset { border: 0; padding: 0; margin: 0; display: block; }
+.uyai-product .fpf-field legend { float: left; width: 100%; padding: 0; margin: 0 0 12px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 400; }
+.uyai-product .fpf-field legend abbr { text-decoration: none; color: var(--wp--preset--color--muted); }
+.uyai-product .fpf-fields .fpf-field fieldset label {
+	position: relative;
+	width: auto;
+	float: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 76px;
+	min-height: 48px;
+	padding: 6px 20px;
+	margin: 0 10px 10px 0;
+	border: 1px solid var(--wp--preset--color--ink);
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	line-height: 1.2;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+.uyai-product .fpf-field input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.uyai-product .fpf-fields .fpf-field fieldset label:has(input:checked) { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--base); }
+.uyai-product .fpf-fields .fpf-field fieldset label:has(input:focus-visible) { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 3px; }
+.uyai-product .fpf-totals:empty,
+.uyai-product .fpf-totals dl:empty { display: none; }
