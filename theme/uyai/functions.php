@@ -42,6 +42,9 @@ add_action( 'after_setup_theme', 'uyai_setup' );
  */
 function uyai_enqueue_assets() {
 	wp_enqueue_style( 'uyai-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), uyai_asset_ver( 'assets/css/theme.css' ) );
+	wp_enqueue_style( 'uyai-motion', get_theme_file_uri( 'assets/css/motion.css' ), array( 'uyai-theme' ), uyai_asset_ver( 'assets/css/motion.css' ) );
+	// Translatable header labels used by CSS (the design shows "Bag (n)").
+	wp_add_inline_style( 'uyai-theme', ':root{--uyai-bag-label:' . wp_json_encode( __( 'Bag', 'uyai' ) ) . ';}' );
 	if ( class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_style( 'uyai-woocommerce', get_theme_file_uri( 'assets/css/woocommerce.css' ), array( 'uyai-theme' ), uyai_asset_ver( 'assets/css/woocommerce.css' ) );
 	}
@@ -58,6 +61,17 @@ function uyai_enqueue_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'uyai_enqueue_assets' );
+
+/**
+ * The header carries its own "Account" link, so stop WooCommerce injecting an account block after each navigation block.
+ *
+ * @param string[] $hooked_block_types Block types hooked at this position.
+ * @return string[]
+ */
+function uyai_unhook_account_block( $hooked_block_types ) {
+	return array_values( array_diff( $hooked_block_types, array( 'woocommerce/customer-account' ) ) );
+}
+add_filter( 'hooked_block_types', 'uyai_unhook_account_block', 20 );
 
 /**
  * Load the hero slider assets only on pages that contain one.

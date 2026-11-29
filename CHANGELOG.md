@@ -30,3 +30,10 @@
 ## 0.1.1 — visual comparison fixes
 - Fixed (matched to the approved design): announcement and header heights, root and section gaps, product card spacing, editorial trio grid and portraits, brand-story heading size/min-height/padding/natural-height image, footer spacing and logo, hero text rhythm, mobile hero controls, ultra-wide story cap.
 - Added: `heading-2-md` font size preset; dev comparison tools (`dev/tools/measure.js`, `diff.js`).
+
+## 0.2.0-dev - Design v3, stage 1 (unreleased)
+- Source: updated design copied read-only to `design-reference/source-v3/` (homepage v2 revision, Shop, Product, Cart, Checkout, WooCommerce handoff). Original `design-reference/source/` untouched.
+- Changed: header navigation (Essentials, Premium, Ready to Ship, Our Story), Contact and Account text links, "Bag (n)" presentation, mobile menu adds Hair Care, Contact and Account. Search link removed from the header per v3.
+- Added: announcement bar currency switcher slot (WooPayments Multi-Currency block; hidden when the plugin is inactive).
+- Added: `assets/css/motion.css` (scroll reveals, wipes, parallax, header shrink, button fill sweep, link underline redraw, card zoom), reduced-motion safe.
+- Added: filter that stops WooCommerce injecting a second account block beside the mini-cart.

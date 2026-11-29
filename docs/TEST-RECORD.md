@@ -118,3 +118,16 @@ Reproduce with `phpcs --standard=phpcs.xml.dist` (config at repo root). Still ou
 
 ## Visual comparison (2026-11-25)
 Rendered the approved design locally and compared 23 landmark rectangles against the theme at 2560, 1440, 1024, 768 and 390 px. Final page heights: 5673/5673, 5420/5420, 6399/6400, 7802/7809, 9211/9218 (reference/theme). Many deviations were found and fixed (announcement height, header row, gaps between sections, card spacing, editorial grid, story section, footer, hero rhythm). Full method and remaining differences: `docs/VISUAL-COMPARISON.md`. After the CSS changes the theme was not re-run through axe, stylelint or Theme Check.
+
+## Design v3, stage 1: header, announcement bar, motion (2026-11-29)
+Lab: WordPress Playground restarted (the previous lab's WooCommerce install was missing a file, so the Store API returned 500; unrelated to the theme). Demo content re-seeded; WooCommerce "coming soon" mode switched off in the lab only (it hides the mini-cart from logged-out visitors).
+| Check | Result |
+| --- | --- |
+| Desktop 1440: announcement 30 px, header row 73 px (matches design: 14 + 44 + 14 + 1), nav Essentials / Premium / Ready to Ship / Our Story, right side Contact / Account / Bag (0) | Pass |
+| Mobile 390: burger, logo, "Bag (0)"; menu lists Essentials, Premium, Ready to Ship, Our Story, Hair Care, Contact, Account | Pass (design shows Contact and Account as a small row at the foot of the menu; ours lists them in the main list, see KNOWN-LIMITATIONS) |
+| WooCommerce no longer injects extra account blocks into the header | Pass (found 2 duplicates, fixed by `hooked_block_types` filter) |
+| Currency switcher slot hidden while WooPayments is inactive | Pass (block present in the part, label hidden) |
+| axe-core (wcag2a, 2aa, 21aa, 22aa, best-practice) on homepage | 0 violations |
+| php -l and PHPCS (WordPress-Extra/Docs) on functions.php | Pass |
+| Stylelint on motion.css | Formatting-style findings only (same relaxed bar as before) |
+Not yet verified: WooPayments switcher rendering (plugin not installed in the lab), motion appearance in a real browser with scroll-driven animations (Chromium in the lab supports them, but timing was not reviewed visually), header against the v3 reference at five widths, the cart count updating after add to bag.

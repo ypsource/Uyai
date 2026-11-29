@@ -37,38 +37,54 @@
 }
 .uyai-header .wp-block-site-logo img { height: clamp(34px, 3.4vw, 44px); width: auto; }
 
-/* Announcement bar */
+/* Announcement bar: shipping text plus the currency switcher (WooPayments Multi-Currency block) */
+.uyai-announcement { gap: 8px 28px; text-align: center; letter-spacing: 0.22em; text-transform: uppercase; }
 .uyai-announcement p { margin: 0; line-height: normal; }
-.uyai-announcement {
-	text-align: center;
+.uyai-announcement__currency { gap: 10px; letter-spacing: 0.14em; }
+/* The label alone is meaningless when the currency plugin is inactive. */
+.uyai-announcement__currency:not(:has(select)) { display: none; }
+.uyai-announcement select {
+	font-family: inherit;
 	font-size: var(--wp--preset--font-size--label);
-	letter-spacing: 0.22em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
-}
-
-/* Header search: keep the row at 44px */
-.uyai-header .wp-block-search { margin: 0; }
-.uyai-header .wp-block-search .wp-block-search__inside-wrapper { min-height: 0; padding: 0; border: 0; }
-.uyai-header .wp-block-search .wp-block-search__input { min-height: 44px; height: 44px; padding-block: 0; }
-
-/* Header search: text button, expands on click (core behaviour) */
-.uyai-header .wp-block-search__button {
-	background: none;
-	border: 0;
-	padding: 0;
-	margin: 0;
+	background: transparent;
 	color: inherit;
-	font: inherit;
-	letter-spacing: inherit;
-	text-transform: inherit;
-	min-height: 44px;
-	min-width: 44px;
+	border: 1px solid currentColor;
+	border-radius: 0;
+	padding: 8px 10px;
+	min-height: 36px;
 	cursor: pointer;
 }
-.uyai-header .wp-block-search__button:hover { background: none; color: var(--wp--preset--color--accent); }
 
-/* Mini-cart: present as the design's text link "Bag" */
-.uyai-header .wc-block-mini-cart__button { padding: 0; min-height: 44px; color: inherit; }
+/* Header links: Contact and Account sit beside the bag; the bag shows as the design's text link "Bag (n)". */
+.uyai-header__links { gap: clamp(18px, 2.2vw, 30px); }
+.uyai-header__links .wp-block-navigation__container { gap: clamp(18px, 2.2vw, 30px); }
+.uyai-header .wc-block-mini-cart__button { padding: 0; min-height: 44px; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; gap: 0.35em; }
+.uyai-header .wc-block-mini-cart__button:hover { background: none; color: var(--wp--preset--color--accent); }
+.uyai-header .wc-block-mini-cart__quantity-badge { display: contents; }
+.uyai-header .wc-block-mini-cart__icon { display: none; }
+.uyai-header .wc-block-mini-cart__button::before { content: var(--uyai-bag-label, "Bag"); }
+.uyai-header .wc-block-mini-cart__badge {
+	position: static;
+	background: none !important; /* the Interactivity API sets an inline background colour */
+	color: inherit !important;
+	font: inherit;
+	min-width: 0;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	line-height: inherit;
+	display: inline;
+	transform: none;
+}
+.uyai-header .wc-block-mini-cart__badge::before { content: "("; }
+.uyai-header .wc-block-mini-cart__badge::after { content: ")"; }
+
+/* Items that exist only for the mobile menu (the design lists them there, not in the desktop row). */
+@media (min-width: 1000px) {
+	.uyai-header .wp-block-navigation .uyai-nav-mobile-only { display: none; }
+}
 
 /* Navigation breakpoint: design switches at 1000px (core default is 600px). */
 @media (min-width: 600px) and (max-width: 999.98px) {
@@ -224,8 +240,6 @@
 
 /* Desktop: the header row is sized by the logo; touch-size (44px) targets only below the nav breakpoint. */
 @media (min-width: 1000px) {
-	.uyai-header .wc-block-mini-cart__button,
-	.uyai-header .wp-block-search__button { min-height: 24px; min-width: 24px; }
-	.uyai-header .wp-block-search .wp-block-search__input { min-height: 24px; height: 24px; }
+	.uyai-header .wc-block-mini-cart__button { min-height: 24px; min-width: 24px; }
 	.uyai-header .wp-block-navigation__responsive-container-open { min-height: 24px; }
 }

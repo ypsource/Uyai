@@ -10,3 +10,9 @@
 8. Not yet tested: PHP lint/WPCS/Theme Check are done; still untested are card payment gateways, subscriptions and other extensions, multilingual/RTL, real PHP/MySQL host, Lighthouse/field metrics, screen readers.
 9. Hook-based product-page extensions may not render in the block product template; the Classic Product Template block is the documented fallback (ADR-006).
 10. Demo content (products, logo, Home page) exists only in the local dev site, not in the theme.
+
+## Added with design v3 stage 1
+- Header "Bag" is drawn by CSS over the Mini-Cart block (icon hidden, text label and count shown). A WooCommerce update that renames its mini-cart classes would need a CSS touch-up.
+- The mobile menu lists Contact and Account in the main list; the design sets them as a small row at the bottom.
+- The header no longer has a search link (v3 removed it). Search remains available through the Search template and block if you want to add it back from the Site Editor.
+- The currency switcher appears only when WooPayments Multi-Currency is installed, activated and enabled for the store, and only in countries WooPayments supports.

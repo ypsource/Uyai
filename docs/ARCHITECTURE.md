@@ -37,6 +37,11 @@ A block theme meets the brief's top priorities (no-code control of every section
 | ADR-013 | SEO: no theme SEO; keep Woo structured data; test with Yoast and Rank Math | Requirements §15 | Proposed |
 | ADR-014 | Contrast-token adjustments (F4) accepted as minimal accessibility deviation | WCAG 2.2 AA | **Needs approval** |
 | ADR-015 | Hover-reveal price retained on fine pointers only (F3) | Accessibility without redesign | **Needs approval** |
+| ADR-016 | **Design v3 (2026-11-28): keep the block theme.** The v3 handoff recommends a classic PHP theme; the owner decided to keep the block theme. Shop, cart, checkout and product pages are built as block templates (WooCommerce blocks) plus targeted custom pieces. Supersedes the handoff's theme-type advice only | Native editing, Site Editor, no rebuild | **Approved** |
+| ADR-017 | Currency selector = **WooPayments Multi-Currency** (free to install; per-transaction fees; limited to supported countries and requires WooPayments as the gateway). The theme only places the plugin's switcher block in the announcement bar and hides the label when the plugin is inactive. No rates stored in the theme | No custom currency code | **Approved** |
+| ADR-018 | Cap size and colour = **product add-ons** (free plugin, to be selected and tested in stage 4; paid official plugin only with separate approval); Length, Lace and Density stay variation attributes | Avoids 324 variations per wig | **Approved**, plugin TBD |
+| ADR-019 | Header wording follows v3: Essentials, Premium, Ready to Ship, Our Story; Contact and Account as text links; "Bag (n)" drawn by CSS over the native Mini-Cart block (label is a translatable string passed as a CSS variable). Search link dropped (v3 removed it). WooCommerce's auto-inserted Account block is unhooked | Matches approved design, stays native | **Approved** |
+| ADR-020 | Motion lives in one CSS file (`assets/css/motion.css`), no JS, all inside `prefers-reduced-motion: no-preference`, scroll effects inside `@supports (animation-timeline)`. Utility classes (`uyai-reveal`, `uyai-wipe`, ...) are documented and applied to the homepage compositions by selector | Handoff motion spec without bloat | **Approved** |
 
 ## Proposed theme structure
 
