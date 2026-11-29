@@ -190,6 +190,7 @@
 	"templateParts": [
 		{ "name": "announcement", "title": "Announcement bar", "area": "uncategorized" },
 		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "header-checkout", "title": "Checkout header", "area": "header" },
 		{ "name": "footer", "title": "Footer", "area": "footer" }
 	]
 }

@@ -43,3 +43,8 @@
 - Filters use the WooCommerce Product Filters blocks (native layered navigation, no custom JS). Below the block's own breakpoint they collapse into a "Filter products" button and overlay.
 - Added: storefront wording filter (stock statuses read "Ready to ship" and "Made to order" on the front end only); translatable badge labels passed to CSS as variables.
 - Dev: `dev/tools/normalise.js` (runs sources in `dev/src` through the block editor into the theme); seed data now matches the design catalogue (Essentials / Premium collections, Product type and Lace attributes).
+
+## 0.2.0-dev - Design v3, stage 3: Cart and Checkout (unreleased)
+- Changed: cart (breadcrumb, "Your bag" title, sand order-summary panel, 4:5 line-item images, bordered quantity stepper, sand empty state), checkout (minimal header part with Back to bag / logo / Secure checkout, sand summary panel, sand selected shipping and payment options, 52 px fields, 56 px place-order button). Order confirmation uses the minimal header too.
+- Added: free-shipping progress bar above the cart (`assets/js/free-shipping.js`, about 2 KB, reads the Blocks cart store and the minimum from the store's free-shipping method; adds nothing if no minimum is set).
+- Added: template part `header-checkout`; cross-sell heading reads "Finish the look".

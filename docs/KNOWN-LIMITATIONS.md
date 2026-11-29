@@ -24,3 +24,10 @@
 - When a filter combination returns no products, WooCommerce hides filter groups that have nothing to offer, so only the groups still relevant remain beside "Clear all filters".
 - The card's "Collection . Type" line needs the `product-type` attribute to have archives enabled (Products > Attributes > edit > Enable archives). Without it the type is simply omitted.
 - Price shows as WooCommerce prints it ("$249" or a range), not always the design's "From $249".
+
+## Cart and checkout (design v3 stage 3)
+- Labels come from the WooCommerce blocks and the page content: "Cart totals", "Proceed to checkout", "Place order" and the checkout field labels differ from the design's "Order summary", "Checkout", "Place order . $total". Edit them in the page editor (select the block, change its label) or via translations.
+- The free-shipping bar sits above the whole cart (about 65 percent width on desktop) instead of inside the items column, because it must stay outside the block's React tree. It needs a free-shipping method with a minimum amount in a shipping zone; it converts nothing, so with a multi-currency plugin the threshold is shown in the store base currency.
+- WooCommerce hides the header Bag link on the cart and checkout pages (block behaviour).
+- Checkout fields follow WooCommerce's address form (country first, state list), not the design's fixed field order. Card fields are always the gateway's own hosted fields.
+- The design's checkout confirmation ("Thank you, name") is WooCommerce's "Order received" page with its own wording.

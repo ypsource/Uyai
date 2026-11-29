@@ -145,3 +145,15 @@ Lab: Playground restarted again with `--site-url http://lab2.localhost:9400` (bl
 | axe-core on /shop/ and category archive | 0 violations from the theme (one heading-order finding fixed by making filter titles h2; WordPress admin bar and core skip link findings are not ours) |
 | php -l, PHPCS on functions.php | Pass |
 Not verified: filter overlay open/close with keyboard, sorting dropdown results, pagination (only 8 products), comparison with the reference at five widths, performance of the filter blocks.
+
+## Design v3, stage 3: Cart and Checkout (2026-11-29)
+| Check | Result |
+| --- | --- |
+| Cart desktop: breadcrumb, title "Your bag", free-shipping bar, 2 line items (wig without quantity stepper because sold individually), sand summary panel, cross-sell "Finish the look" | Pass |
+| Free-shipping bar live update: remove wig, text changes from "unlocked" to "You are $171.00 away", fill 51 percent | Pass |
+| Cart mobile 390: no horizontal overflow, images no longer overlap titles (fixed), sticky checkout button | Pass |
+| Checkout desktop: minimal header, form, shipping options (free and flat rate), cash on delivery, sand summary | Pass |
+| Guest checkout with cash on delivery placed from the UI: order 36 created, order received page shown with minimal header | Pass |
+| axe-core on cart (theme-owned): 0 findings; 2 WooCommerce skeleton-loader aria findings seen while prices were loading, not ours | Pass |
+| ESLint on free-shipping.js, PHPCS and php -l on functions.php | Pass after adding the wp global comment |
+Not verified: checkout on mobile and tablet, checkout validation errors with the new styles, coupon flow, axe on checkout and order received, real payment gateway, cross-sells with several products, shipping bar with a multi-currency plugin.

@@ -80,7 +80,7 @@ function uyai_unhook_account_block( $hooked_block_types ) {
 add_filter( 'hooked_block_types', 'uyai_unhook_account_block', 20 );
 
 /**
- * Storefront wording from the design: stock statuses read "Ready to ship" and "Made to order" (front end only).
+ * Storefront wording from the design (front end only): stock statuses read "Ready to ship" and "Made to order"; cart cross-sells read "Finish the look".
  *
  * @param string $translation Translated text.
  * @param string $text        Original text.
@@ -97,9 +97,82 @@ function uyai_stock_wording( $translation, $text, $domain ) {
 	if ( 'On backorder' === $text ) {
 		return __( 'Made to order', 'uyai' );
 	}
+	if ( 'You may be interested in…' === $text ) {
+		return __( 'Finish the look', 'uyai' );
+	}
 	return $translation;
 }
 add_filter( 'gettext', 'uyai_stock_wording', 10, 3 );
+
+/**
+ * Smallest "free shipping" minimum configured in the store's shipping zones, or 0 when there is none.
+ * Read-only: shipping stays configured in WooCommerce.
+ *
+ * @return float
+ */
+function uyai_free_shipping_minimum() {
+	if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
+		return 0.0;
+	}
+	$zones   = WC_Shipping_Zones::get_zones();
+	$zones[] = array( 'zone_id' => 0 );
+	$min     = 0.0;
+	foreach ( $zones as $zone_data ) {
+		$zone = new WC_Shipping_Zone( $zone_data['zone_id'] );
+		foreach ( $zone->get_shipping_methods( true ) as $method ) {
+			if ( 'free_shipping' !== $method->id ) {
+				continue;
+			}
+			$requires = $method->get_option( 'requires' );
+			$amount   = (float) $method->get_option( 'min_amount', 0 );
+			if ( in_array( $requires, array( 'min_amount', 'either', 'both' ), true ) && $amount > 0 ) {
+				$min = ( 0.0 === $min ) ? $amount : min( $min, $amount );
+			}
+		}
+	}
+	return $min;
+}
+
+/**
+ * Load the free-shipping progress bar where a cart is shown (cart block, mini-cart drawer).
+ *
+ * @param string $content Rendered block content.
+ * @return string
+ */
+function uyai_enqueue_free_shipping( $content ) {
+	static $done = false;
+	if ( $done ) {
+		return $content;
+	}
+	$min = uyai_free_shipping_minimum();
+	if ( $min <= 0 ) {
+		return $content;
+	}
+	$done = true;
+	wp_enqueue_script(
+		'uyai-free-shipping',
+		get_theme_file_uri( 'assets/js/free-shipping.js' ),
+		array( 'wp-data' ),
+		uyai_asset_ver( 'assets/js/free-shipping.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+	wp_localize_script(
+		'uyai-free-shipping',
+		'uyaiShip',
+		array(
+			'min'      => $min,
+			/* translators: %s: amount still needed, formatted with currency. */
+			'away'     => __( 'You are %s away from complimentary shipping.', 'uyai' ),
+			'unlocked' => __( 'You have unlocked complimentary shipping.', 'uyai' ),
+		)
+	);
+	return $content;
+}
+add_filter( 'render_block_woocommerce/cart', 'uyai_enqueue_free_shipping' );
+add_filter( 'render_block_woocommerce/mini-cart', 'uyai_enqueue_free_shipping' );
 
 /**
  * Load the hero slider assets only on pages that contain one.
