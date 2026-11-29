@@ -74,3 +74,6 @@ Hooks/filters left intact; no `remove_action` of Woo core output for looks; styl
 4. Source imagery resolution (F1) limits achievable fidelity regardless of code.
 5. Hero slider is the only custom-behaviour piece; must be kept small and tested in the Site Editor.
 6. No local PHP/WP environment yet (blocker for testing; see plan).
+
+| ADR-021 | Shop filters = WooCommerce **Product Filters** blocks using *taxonomy* filters for `product_cat`, `pa_product-type` and `pa_lace` (not attribute-ID filters), so the template does not depend on site-specific attribute IDs. Requires attributes with the slugs `product-type` and `lace`, and "Enable archives" on, so the card can print the type | Native, portable, no JS | **Approved** (stage 2) |
+| ADR-022 | Stock wording ("Ready to ship", "Made to order") by a front-end `gettext` filter plus CSS badges driven by the product's stock class; no custom block | Handoff rule: availability comes from stock status and backorders | **Approved** (stage 2) |

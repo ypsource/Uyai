@@ -2,28 +2,97 @@
 
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:woocommerce/breadcrumbs /-->
+<!-- wp:group {"tagName":"main","align":"full","className":"uyai-shop","style":{"spacing":{"padding":{"top":"24px","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull uyai-shop" style="padding-top:24px;padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:woocommerce/breadcrumbs {"align":"wide"} /-->
 
-<!-- wp:query-title {"type":"archive","showPrefix":false,"align":"wide","fontSize":"heading-2"} /-->
+<!-- wp:group {"align":"wide","className":"uyai-shop__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group alignwide uyai-shop__head"><!-- wp:group {"className":"uyai-shop__title","layout":{"type":"default"}} -->
+<div class="wp-block-group uyai-shop__title"><!-- wp:paragraph {"className":"is-style-uyai-eyebrow has-muted-color has-text-color has-eyebrow-font-size","textColor":"muted","fontSize":"eyebrow"} -->
+<p class="is-style-uyai-eyebrow has-muted-color has-text-color has-eyebrow-font-size">The collections</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:term-description {"align":"wide"} /-->
+<!-- wp:query-title {"type":"archive","showPrefix":false,"fontSize":"heading-2-md"} /-->
+
+<!-- wp:term-description /-->
+
+<!-- wp:paragraph {"className":"uyai-shop__intro"} -->
+<p class="uyai-shop__intro">Human hair wigs and extensions in two collections, finished by hand.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"uyai-shop__tools","layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group uyai-shop__tools"><!-- wp:woocommerce/product-results-count /-->
+
+<!-- wp:woocommerce/catalog-sorting /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
 <!-- wp:woocommerce/store-notices /-->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}}} -->
-<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--40);margin-bottom:var(--wp--preset--spacing--40)"><!-- wp:woocommerce/product-results-count /-->
+<!-- wp:group {"align":"wide","className":"uyai-shop__layout","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide uyai-shop__layout"><!-- wp:woocommerce/product-filters {"overlayMode":"mobile"} -->
+<div class="wp-block-woocommerce-product-filters wc-block-product-filters"><!-- wp:woocommerce/product-filter-taxonomy {"showCounts":true,"sortOrder":"name-asc","hideEmpty":false} -->
+<div class="wp-block-woocommerce-product-filter-taxonomy"><!-- wp:heading {"className":"uyai-filter-title"} -->
+<h2 class="wp-block-heading uyai-filter-title">Collection</h2>
+<!-- /wp:heading -->
 
-<!-- wp:woocommerce/catalog-sorting /--></div>
-<!-- /wp:group -->
+<!-- wp:woocommerce/product-filter-checkbox-list -->
+<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
+<!-- /wp:woocommerce/product-filter-checkbox-list --></div>
+<!-- /wp:woocommerce/product-filter-taxonomy -->
 
-<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"woocommerceAttributes":[],"woocommerceStockStatus":["instock","outofstock","onbackorder"],"taxQuery":[],"isProductCollectionBlock":true,"perPage":12,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"title","author":"","search":"","exclude":[],"sticky":"","inherit":true},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill","fixedWidth":""},"queryContextIncludes":["collection"],"align":"wide","className":"uyai-product-collection"} -->
-<div class="wp-block-woocommerce-product-collection alignwide uyai-product-collection"><!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"3/4"} -->
+<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"pa_product-type","showCounts":true,"sortOrder":"name-asc","hideEmpty":false} -->
+<div class="wp-block-woocommerce-product-filter-taxonomy"><!-- wp:heading {"className":"uyai-filter-title"} -->
+<h2 class="wp-block-heading uyai-filter-title">Product type</h2>
+<!-- /wp:heading -->
+
+<!-- wp:woocommerce/product-filter-checkbox-list -->
+<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
+<!-- /wp:woocommerce/product-filter-checkbox-list --></div>
+<!-- /wp:woocommerce/product-filter-taxonomy -->
+
+<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"pa_lace","showCounts":true,"sortOrder":"name-asc","hideEmpty":false} -->
+<div class="wp-block-woocommerce-product-filter-taxonomy"><!-- wp:heading {"className":"uyai-filter-title"} -->
+<h2 class="wp-block-heading uyai-filter-title">Lace</h2>
+<!-- /wp:heading -->
+
+<!-- wp:woocommerce/product-filter-checkbox-list -->
+<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
+<!-- /wp:woocommerce/product-filter-checkbox-list --></div>
+<!-- /wp:woocommerce/product-filter-taxonomy -->
+
+<!-- wp:woocommerce/product-filter-status {"showCounts":true,"hideEmpty":false} -->
+<div class="wp-block-woocommerce-product-filter-status"><!-- wp:heading {"className":"uyai-filter-title"} -->
+<h2 class="wp-block-heading uyai-filter-title">Availability</h2>
+<!-- /wp:heading -->
+
+<!-- wp:woocommerce/product-filter-checkbox-list -->
+<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
+<!-- /wp:woocommerce/product-filter-checkbox-list --></div>
+<!-- /wp:woocommerce/product-filter-status -->
+
+<!-- wp:woocommerce/product-filter-active -->
+<div class="wp-block-woocommerce-product-filter-active"><!-- wp:woocommerce/product-filter-clear-button -->
+<!-- wp:buttons {"layout":{"type":"flex"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-outline"} -->
+<div class="wp-block-button wc-block-product-filter-clear-button is-style-outline"><a class="wp-block-button__link wp-element-button">Clear all filters</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+<!-- /wp:woocommerce/product-filter-clear-button --></div>
+<!-- /wp:woocommerce/product-filter-active --></div>
+<!-- /wp:woocommerce/product-filters -->
+
+<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"woocommerceAttributes":[],"woocommerceStockStatus":["instock","outofstock","onbackorder"],"taxQuery":[],"isProductCollectionBlock":true,"perPage":12,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"title","author":"","search":"","exclude":[],"sticky":"","inherit":true},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"dimensions":{"widthType":"fill","fixedWidth":""},"queryContextIncludes":["collection"],"className":"uyai-product-collection uyai-shop__products"} -->
+<div class="wp-block-woocommerce-product-collection uyai-product-collection uyai-shop__products"><!-- wp:woocommerce/product-template -->
+<!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"4/5"} -->
 <!-- wp:woocommerce/product-sale-badge {"align":"right"} /-->
 <!-- /wp:woocommerce/product-image -->
 
-<!-- wp:post-terms {"term":"product_cat","separator":" / ","fontSize":"eyebrow"} /-->
+<!-- wp:group {"className":"uyai-card-type","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group uyai-card-type"><!-- wp:post-terms {"term":"product_cat","fontSize":"eyebrow"} /-->
+
+<!-- wp:post-terms {"term":"pa_product-type","fontSize":"eyebrow"} /--></div>
+<!-- /wp:group -->
 
 <!-- wp:post-title {"isLink":true,"fontSize":"product","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
 
@@ -39,17 +108,18 @@
 <!-- /wp:query-pagination -->
 
 <!-- wp:woocommerce/product-collection-no-results -->
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"fontSize":"heading-3"} -->
-<h2 class="wp-block-heading has-text-align-center has-heading-3-font-size">No pieces found</h2>
-<!-- /wp:heading -->
+<!-- wp:group {"className":"uyai-shop__empty","layout":{"type":"default"}} -->
+<div class="wp-block-group uyai-shop__empty"><!-- wp:paragraph {"className":"uyai-shop__empty-title"} -->
+<p class="uyai-shop__empty-title">Nothing matches those filters.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center">Try clearing your filters or search, or return to the <a href="/shop/" class="wc-link-clear-any-filters">full collection</a>.</p>
+<!-- wp:paragraph -->
+<p>Try clearing your filters or search, or return to the <a href="/shop/" class="wc-link-clear-any-filters">full collection</a>.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:woocommerce/product-collection-no-results --></div>
-<!-- /wp:woocommerce/product-collection --></main>
+<!-- /wp:woocommerce/product-collection --></div>
+<!-- /wp:group --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

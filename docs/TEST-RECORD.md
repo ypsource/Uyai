@@ -131,3 +131,17 @@ Lab: WordPress Playground restarted (the previous lab's WooCommerce install was 
 | php -l and PHPCS (WordPress-Extra/Docs) on functions.php | Pass |
 | Stylelint on motion.css | Formatting-style findings only (same relaxed bar as before) |
 Not yet verified: WooPayments switcher rendering (plugin not installed in the lab), motion appearance in a real browser with scroll-driven animations (Chromium in the lab supports them, but timing was not reviewed visually), header against the v3 reference at five widths, the cart count updating after add to bag.
+
+## Design v3, stage 2: Shop (2026-11-29)
+Lab: Playground restarted again with `--site-url http://lab2.localhost:9400` (block editor needs one host name; see dev/README). 8 demo products, attributes Product type and Lace, categories Essentials and Premium.
+| Check | Result |
+| --- | --- |
+| Desktop 1440: sidebar 240 px, product grid 3 columns of about 319 px, 4:5 images, header block 168 px | Matches the design's formulas |
+| Filter by Product type = Wigs: URL gets `filter_pa_product-type=wigs`, 5 of 8 products, checkbox ticked, "Clear all filters" shown | Pass |
+| Two filters giving no match: empty state shown with sand panel, filters can be cleared | Pass |
+| Category archive (Essentials): title, 4 cards, intro hidden | Pass |
+| Mobile 390: "Filter products" button opens the overlay; cards single column; badge visible | Pass (button shown, overlay not opened in this run) |
+| Tablet 820: filters render as a block above the products | Works, long (see KNOWN-LIMITATIONS) |
+| axe-core on /shop/ and category archive | 0 violations from the theme (one heading-order finding fixed by making filter titles h2; WordPress admin bar and core skip link findings are not ours) |
+| php -l, PHPCS on functions.php | Pass |
+Not verified: filter overlay open/close with keyboard, sorting dropdown results, pagination (only 8 products), comparison with the reference at five widths, performance of the filter blocks.

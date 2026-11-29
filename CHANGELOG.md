@@ -37,3 +37,9 @@
 - Added: announcement bar currency switcher slot (WooPayments Multi-Currency block; hidden when the plugin is inactive).
 - Added: `assets/css/motion.css` (scroll reveals, wipes, parallax, header shrink, button fill sweep, link underline redraw, card zoom), reduced-motion safe.
 - Added: filter that stops WooCommerce injecting a second account block beside the mini-cart.
+
+## 0.2.0-dev - Design v3, stage 2: Shop (unreleased)
+- Changed: `archive-product` template now follows the Shop design: breadcrumb, eyebrow + title + intro, result count and sorting, filter sidebar (Collection, Product type, Lace, Availability, Clear all filters), 4:5 product cards with a "Ready to ship" / "Made to order" badge and a "Collection . Type" line, empty state.
+- Filters use the WooCommerce Product Filters blocks (native layered navigation, no custom JS). Below the block's own breakpoint they collapse into a "Filter products" button and overlay.
+- Added: storefront wording filter (stock statuses read "Ready to ship" and "Made to order" on the front end only); translatable badge labels passed to CSS as variables.
+- Dev: `dev/tools/normalise.js` (runs sources in `dev/src` through the block editor into the theme); seed data now matches the design catalogue (Essentials / Premium collections, Product type and Lace attributes).

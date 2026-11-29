@@ -16,3 +16,11 @@
 - The mobile menu lists Contact and Account in the main list; the design sets them as a small row at the bottom.
 - The header no longer has a search link (v3 removed it). Search remains available through the Search template and block if you want to add it back from the Site Editor.
 - The currency switcher appears only when WooPayments Multi-Currency is installed, activated and enabled for the store, and only in countries WooPayments supports.
+
+## Shop page (design v3 stage 2)
+- Shop title shows the plain page title ("Shop"); the design's italic "UYAI" word is not reproducible with a dynamic title.
+- Result count reads "Showing all 8 results" (WooCommerce wording) instead of "8 pieces"; sorting dropdown labels are WooCommerce's ("Default sorting", "Sort by price: low to high").
+- Filters collapse into a "Filter products" overlay button below the Product Filters block's own breakpoint (not exactly 1000px). Between that breakpoint and 1000px the filters show as a block above the products.
+- When a filter combination returns no products, WooCommerce hides filter groups that have nothing to offer, so only the groups still relevant remain beside "Clear all filters".
+- The card's "Collection . Type" line needs the `product-type` attribute to have archives enabled (Products > Attributes > edit > Enable archives). Without it the type is simply omitted.
+- Price shows as WooCommerce prints it ("$249" or a range), not always the design's "From $249".

@@ -2,7 +2,7 @@
 
 Local site: WordPress Playground (Node only, no PHP install). From a scratch folder with `@wp-playground/cli` installed:
 
-    npx @wp-playground/cli server --port=9400 --blueprint=dev/blueprint.json --mount-dir <abs>/theme/uyai /wordpress/wp-content/themes/uyai
+    npx @wp-playground/cli server --port=9400 --site-url=http://labN.localhost:9400 --blueprint=dev/blueprint.json --mount-dir <abs>/theme/uyai /wordpress/wp-content/themes/uyai
 
 Windows: run from PowerShell/cmd (Git Bash rewrites `/wordpress/...`). Default Playground login is the throwaway local admin account.
 
@@ -20,3 +20,5 @@ Keep theme files LF-terminated (WPCS rejects CRLF); `.gitattributes` enforces th
 
 ## Visual comparison
 Serve a read-only copy of the design export (e.g. `node refserver.mjs <folder> ` on port 9600), open it in one tab and the site in another at the same width, run `dev/tools/measure.js` in each (the reference tab posts to the writer's `/mb` mailbox), then `dev/tools/diff.js` on the site tab. See docs/VISUAL-COMPARISON.md.
+
+Login note: Playground logs you in only when the browser has no cookie for the host. Its login cookies are invalidated on every restart, so give each restart a fresh host name (`--site-url=http://lab1.localhost:9400`, then `lab2`, ...). `*.localhost` names resolve to loopback in Chromium. Using one host name for the site URL and the browser address avoids cross-origin errors in the block editor.
