@@ -11,3 +11,5 @@
 
 Runtime third-party requests: none. JavaScript libraries: none (one 5 KB vanilla file). Telemetry: none. Production needs no Node.js.
 Development-only (not shipped): `@wp-playground/cli`, `sharp`, `@fontsource-variable/*`, `eslint`, `stylelint`, `axe-core`.
+
+Added with 0.2.0: `assets/js/free-shipping.js` and `assets/js/product.js` (vanilla, about 5 KB together, no libraries), `assets/css/motion.css`. Optional plugins used with the design (not bundled, not required by the theme): WooPayments (GPL-3.0-or-later, free, per-transaction fees, selected countries only) for the currency switcher; an add-ons plugin for Cap size and Colour (Advanced Product Fields free, GPL-2.0-or-later, was trialled).

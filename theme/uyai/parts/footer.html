@@ -1,17 +1,43 @@
 <!-- wp:group {"align":"full","className":"uyai-footer","style":{"border":{"top":{"color":"var:preset|color|line","width":"1px","style":"solid"}},"spacing":{"padding":{"top":"clamp(56px,7vw,88px)","bottom":"28px"},"blockGap":"56px"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull uyai-footer" style="border-top-color:var(--wp--preset--color--line);border-top-style:solid;border-top-width:1px;padding-top:clamp(56px,7vw,88px);padding-bottom:28px"><!-- wp:group {"style":{"spacing":{"blockGap":"40px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
-<div class="wp-block-group"><!-- wp:site-logo {"shouldSyncIcon":false} /-->
+<div class="wp-block-group"><!-- wp:group {"className":"uyai-footer__brand","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group uyai-footer__brand"><!-- wp:site-logo {"shouldSyncIcon":false} /-->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"clamp(40px,6vw,96px)"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"top"}} -->
+<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+<p class="has-muted-color has-text-color has-small-font-size">Human hair wigs and extensions, finished by hand and shipped worldwide.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"clamp(32px,5vw,80px)"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"uyai-footer-label"} -->
 <p class="uyai-footer-label">Shop</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:navigation {"overlayMenu":"never","fontSize":"small","layout":{"type":"flex","orientation":"vertical"}} -->
-<!-- wp:navigation-link {"label":"Products","type":"custom","url":"/shop/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Essentials","type":"custom","url":"/product-category/essentials/","kind":"custom","isTopLevelLink":true} /-->
 
-<!-- wp:navigation-link {"label":"Best Sellers","type":"custom","url":"/shop/?orderby=popularity","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Premium","type":"custom","url":"/product-category/premium/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Ready to ship","type":"custom","url":"/shop/?filter_stock_status=instock","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Bestsellers","type":"custom","url":"/shop/?orderby=popularity","kind":"custom","isTopLevelLink":true} /-->
+<!-- /wp:navigation --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"uyai-footer-label"} -->
+<p class="uyai-footer-label">Help</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:navigation {"overlayMenu":"never","fontSize":"small","layout":{"type":"flex","orientation":"vertical"}} -->
+<!-- wp:navigation-link {"label":"Delivery","type":"custom","url":"/delivery/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Returns","type":"custom","url":"/returns/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"FAQs","type":"custom","url":"/faqs/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Hair care","type":"custom","url":"/hair-care/","kind":"custom","isTopLevelLink":true} /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group -->
 
@@ -21,7 +47,9 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:navigation {"overlayMenu":"never","fontSize":"small","layout":{"type":"flex","orientation":"vertical"}} -->
-<!-- wp:navigation-link {"label":"About","type":"custom","url":"/about/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Our story","type":"custom","url":"/about/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Meet the founder","type":"custom","url":"/about/","kind":"custom","isTopLevelLink":true} /-->
 
 <!-- wp:navigation-link {"label":"Contact","type":"custom","url":"/contact/","kind":"custom","isTopLevelLink":true} /-->
 <!-- /wp:navigation --></div>
@@ -29,15 +57,17 @@
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"uyai-footer-label"} -->
-<p class="uyai-footer-label">Follow</p>
+<p class="uyai-footer-label">Talk to us</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:navigation {"overlayMenu":"never","fontSize":"small","layout":{"type":"flex","orientation":"vertical"}} -->
+<!-- wp:navigation-link {"label":"Email","type":"custom","url":"mailto:hello@example.com","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"WhatsApp","type":"custom","url":"https://wa.me/","kind":"custom","isTopLevelLink":true} /-->
+
 <!-- wp:navigation-link {"label":"Instagram","type":"custom","url":"https://instagram.com/","kind":"custom","isTopLevelLink":true} /-->
 
 <!-- wp:navigation-link {"label":"TikTok","type":"custom","url":"https://tiktok.com/","kind":"custom","isTopLevelLink":true} /-->
-
-<!-- wp:navigation-link {"label":"Facebook","type":"custom","url":"https://facebook.com/","kind":"custom","isTopLevelLink":true} /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -49,11 +79,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:navigation {"textColor":"muted","overlayMenu":"never","fontSize":"label","layout":{"type":"flex","justifyContent":"right"}} -->
-<!-- wp:navigation-link {"label":"Terms \u0026amp; Conditions","type":"custom","url":"/terms-and-conditions/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Terms &amp; Conditions","type":"custom","url":"/terms-and-conditions/","kind":"custom","isTopLevelLink":true} /-->
 
 <!-- wp:navigation-link {"label":"Privacy Policy","type":"custom","url":"/privacy-policy/","kind":"custom","isTopLevelLink":true} /-->
 
-<!-- wp:navigation-link {"label":"Returns","type":"custom","url":"/returns/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Cookie settings","type":"custom","url":"/privacy-policy/#cookies","kind":"custom","isTopLevelLink":true} /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

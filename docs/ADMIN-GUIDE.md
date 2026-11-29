@@ -11,3 +11,13 @@ All of this is done in the WordPress admin. Nothing needs HTML, CSS or PHP.
 - **Promotions:** insert the "Promo banner" pattern on any page; use WooCommerce > Marketing > Coupons for discounts.
 - **Blog:** Posts > Add New. The "From the Journal" pattern lists the latest posts.
 - **Needs a plugin:** newsletter signup and contact forms (use any compatible email/form plugin and place its block where the patterns say).
+
+## Design v3 pages (0.2.0)
+- **Header and mobile menu:** Appearance > Editor > Patterns > Template parts > Header. Edit the Navigation blocks. Contact and Account are in the right-hand navigation; Hair Care, Contact and Account in the main menu are shown only inside the mobile menu.
+- **Announcement bar and currency:** edit the shipping text in the Announcement bar part. The currency selector appears automatically when WooPayments Multi-Currency is installed and enabled.
+- **Shop filters:** Products > Attributes: create **Product type** (slug `product-type`) and **Lace** (slug `lace`) with "Enable archives" ticked, add terms, and set them on each product. Collections are the categories **Essentials** and **Premium**.
+- **Ready to ship / Made to order:** a product in stock reads "Ready to ship"; allow backorders and set stock status "On backorder" for "Made to order" (per variation for variable products).
+- **Free-shipping bar:** add a Free shipping method with a minimum amount under WooCommerce > Settings > Shipping.
+- **Wigs with options:** make the wig a Variable product with attributes Length, Lace and Density (36 variations). Cap size and Colour are fields from your add-ons plugin.
+- **Product page text:** the accordion, shipping note and size guide are blocks in Appearance > Editor > Templates > Single Product. "About this piece" shows the product description.
+- **Cart and checkout labels:** edit the page "Your bag" and the Checkout page in the editor (select a block to change its label).

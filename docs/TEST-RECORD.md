@@ -173,3 +173,13 @@ Lab: demo wig as a variable product (36 variations, 26 in and 13x4 lace made to 
 | axe-core: 4 groups of findings; fixed contrast of the disabled button and the details tab link, and the card category link target size; remaining two are WooCommerce markup | Mixed |
 | php -l, PHPCS, ESLint on the new scripts | Pass |
 Not verified: keyboard-only walk through the page, variation images, out-of-stock and made-to-order states visually, the drawer visuals at rest (the lab browser captured it mid-animation), tablet width, WooPayments switcher.
+
+## Design v3, stage 5: whole-site checks and package (2026-11-29)
+| Check | Result |
+| --- | --- |
+| No horizontal overflow at 320 px on home, shop, product, cart and checkout; none at 390 on product and cart; 2000 px home, shop, product fine | Pass |
+| axe-core after fixes: home and shop 0 theme findings; product page only WooCommerce-owned findings left (drawer focus while closed, variation selector role structure) | Pass |
+| Footer updated to the v3 homepage (tagline, Shop, Help, Maison, Talk to us, legal links) | Pass |
+| Package `dist/uyai-0.2.0.zip` (61 files, SHA-256 `4aa97e522fc96deb10ef8b807363f1913a148577c3766f91bd63086a610561ad`) | Built |
+| Clean install of the 0.2.0 ZIP (built before the last CSS-only contrast fixes) into a fresh WordPress + WooCommerce: theme active, home, shop, cart, checkout and account 200, missing page 404, new assets served, no theme entries in the debug log | Pass |
+Not run for 0.2.0: Theme Check plugin (last run on 0.1.1), logged-in template validity on the clean install, full keyboard and screen-reader pass, Lighthouse, real PHP/MySQL host, real payment gateway, WooPayments, Playwright-style visual diff against the new reference pages (the Shop, Product, Cart and Checkout designs were compared by eye and by measured layout formulas only).

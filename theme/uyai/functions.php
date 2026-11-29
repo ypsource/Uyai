@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UYAI_VERSION', '0.1.1' );
+define( 'UYAI_VERSION', '0.2.0' );
 
 /**
  * Asset version: theme version plus file mtime, so edits bust caches.

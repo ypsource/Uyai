@@ -243,3 +243,5 @@
 	.uyai-header .wc-block-mini-cart__button { min-height: 24px; min-width: 24px; }
 	.uyai-header .wp-block-navigation__responsive-container-open { min-height: 24px; }
 }
+.uyai-footer__brand > * { margin: 0; }
+.uyai-footer__brand p { max-width: 280px; line-height: 1.6; }
