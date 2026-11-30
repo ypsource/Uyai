@@ -260,7 +260,7 @@
 .uyai-collection__image img { display: block; width: 100%; height: auto; max-width: none; object-position: center 25%; }
 
 /* Product photos: keep the top (hair) in frame when a picture is cropped. Override --uyai-image-focus to change. */
-:root { --uyai-image-focus: center 20%; }
+:root { --uyai-image-focus: center top; }
 .uyai-product-collection .wc-block-components-product-image img,
 .uyai-product__gallery .woocommerce-product-gallery__image img,
 .uyai-product .flex-control-thumbs img,

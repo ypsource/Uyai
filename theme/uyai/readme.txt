@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.7
+Stable tag: 0.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,9 @@ Block theme (Site Editor, theme.json) with reusable patterns: hero slider, produ
 * Demo images in assets/images are from the design prototype. Their usage rights must be confirmed by the site owner before launch; replace them with your own media.
 
 == Changelog ==
+= 0.2.8 =
+Product photos are now top-aligned so the top of the hair is never cropped.
+
 = 0.2.7 =
 Product photos are cropped from near the top so hair stays in frame (adjust with --uyai-image-focus).
 

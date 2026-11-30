@@ -86,3 +86,6 @@
 
 ## 0.2.7 - Product image focus
 - Added: product photos (grids, gallery, thumbnails, cart, checkout) use object-position center 20% via the --uyai-image-focus custom property, so hair is less likely to be cropped at the top.
+
+## 0.2.8 - Top-aligned product photos
+- Changed: --uyai-image-focus is now `center top` (was `center 20%`). Tall full-length photos were losing the top of the hair at a 20% anchor.
