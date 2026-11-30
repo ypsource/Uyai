@@ -21,3 +21,6 @@ All of this is done in the WordPress admin. Nothing needs HTML, CSS or PHP.
 - **Wigs with options:** make the wig a Variable product with attributes Length, Lace and Density (36 variations). Cap size and Colour are fields from the Flexible Product Fields plugin: install it, then Products > Flexible Product Fields > Add new, add two Radio fields (tick Required) and assign the group to the product.
 - **Product page text:** the accordion, shipping note and size guide are blocks in Appearance > Editor > Templates > Single Product. "About this piece" shows the product description.
 - **Cart and checkout labels:** edit the page "Your bag" and the Checkout page in the editor (select a block to change its label).
+
+## In-admin help
+Appearance > **UYAI Help** shows a setup checklist (live status), quick links and short how-to answers. It is read-only and stores nothing (`theme/uyai/inc/admin-help.php`, loaded in the admin only).

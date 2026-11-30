@@ -61,3 +61,4 @@
 - Fixed: bag drawer items: image no longer overlaps the name, duplicate hidden thumbnail no longer shows, quantity box sized to 112 x 40 px.
 - Fixed: stray green dot above "Add to bag" (empty stock line) is hidden.
 - Added: shop loading feedback: while filters, sorting or paging fetch results the grid dims and a thin progress bar shows at the top (`assets/js/shop.js`, about 1 KB, shop and product archives only; static bar with reduced motion).
+- Added: Appearance > UYAI Help admin page for the site owner: live setup checklist, quick links and how-to answers (read-only, admin only, nothing stored).

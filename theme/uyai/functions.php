@@ -9,6 +9,10 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'UYAI_VERSION', '0.2.0' );
 
+if ( is_admin() ) {
+	require_once get_theme_file_path( 'inc/admin-help.php' );
+}
+
 /**
  * Asset version: theme version plus file mtime, so edits bust caches.
  *
