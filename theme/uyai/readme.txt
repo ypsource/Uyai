@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,9 @@ Block theme (Site Editor, theme.json) with reusable patterns: hero slider, produ
 * Demo images in assets/images are from the design prototype. Their usage rights must be confirmed by the site owner before launch; replace them with your own media.
 
 == Changelog ==
+= 0.2.1 =
+Shop loading feedback, shorter product buy column, bag drawer and stock-dot fixes, UYAI Help admin page. See CHANGELOG.md in the project repository.
+
 = 0.2.0 =
 Design v3: new header, shop with filters, product page, cart, checkout, bag drawer, motion. See CHANGELOG.md in the project repository.
 
