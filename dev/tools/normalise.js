@@ -11,7 +11,15 @@
 		const bad = [];
 		const walk = ( bs ) => bs.forEach( ( b ) => { if ( ! b.isValid ) bad.push( b.name ); walk( b.innerBlocks ); } );
 		walk( blocks );
-		const content = wp.blocks.serialize( blocks );
+		// Hand-written source can differ slightly from what Gutenberg saves ("Attempt recovery" in the editor).
+		// Rebuild every block from its attributes so the output is exactly what the editor would save.
+		const rebuild = ( b ) => wp.blocks.createBlock( b.name, b.attributes, b.innerBlocks.map( rebuild ) );
+		const content = wp.blocks.serialize( blocks.map( rebuild ) );
+		// Verify: the result must parse back with no invalid block.
+		const again = [];
+		const walk2 = ( bs ) => bs.forEach( ( b ) => { if ( ! b.isValid ) again.push( b.name ); walk2( b.innerBlocks ); } );
+		walk2( wp.blocks.parse( content ) );
+		if ( again.length ) bad.push( 'AFTER-REBUILD:' + again.join( '/' ) );
 		const r = await fetch( 'http://127.0.0.1:9500/out', { method: 'POST', body: JSON.stringify( { file: f, content } ) } );
 		out.push( f + ' ' + ( await r.text() ) + ( bad.length ? ' INVALID:' + bad.join( ',' ) : '' ) );
 	}

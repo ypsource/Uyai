@@ -32,7 +32,7 @@ Not produced: separate WooCommerce store-management guide beyond ADMIN-GUIDE; mi
 
 
 ## Update: design v3 (theme 0.2.0, 2026-11-29)
-Package: `dist/uyai-0.2.3.zip` (61 files, about 1.05 MB, SHA-256 `1950a9cf23f81acb1cdf3a5072872dba72fadf8705b424ed170f4ade41eb8552`). Verdict unchanged: **release candidate, not signed off**.
+Package: `dist/uyai-0.2.4.zip` (61 files, about 1.05 MB, SHA-256 `04687c22d5f13c62733bc2458e2b6af1439c61cb0e6c085d3bd456d002f5e0a7`). Verdict unchanged: **release candidate, not signed off**.
 Delivered: header and footer from v3, motion, Shop with native filters, Cart, Checkout with minimal header, free-shipping bar, Product page with pills, add-ons, size guide, mobile buy bar and bag drawer.
 New or changed open items:
 1. ~~Add-ons in the cart~~ Resolved: Flexible Product Fields shows Cap size and Colour in the Cart block (ADR-025). Re-test on your real host.

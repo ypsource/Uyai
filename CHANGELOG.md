@@ -74,3 +74,6 @@
 ## 0.2.3 - Updater
 - Added: companion plugin UYAI Theme Updater (`plugin/uyai-updater`, 1.0.0) that offers theme updates from the public GitHub releases in Dashboard > Updates. Replaces Git Updater.
 - Changed: removed the Git Updater header lines from `style.css`; the release workflow also attaches the plugin ZIP; `phpcs.xml.dist` covers the plugin.
+
+## 0.2.4 - Pattern validity
+- Fixed: patterns showed "Block contains unexpected or invalid content / Attempt recovery" in the editor (hero slider covers, collections headings, FAQ details, brand story). Every pattern is now rebuilt from its block attributes and verified to parse back with no invalid block (dev/tools/normalise.js does this check). Founder monogram is now a CSS-drawn group.
