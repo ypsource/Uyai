@@ -60,3 +60,4 @@
 - Changed: tighter spacing in the product buy column (options, add-on pills, accordion rows) and "About this piece" closed by default; the gallery, not the buy column, is now sticky on wide screens. The admin-only "Save product config" helper of Flexible Product Fields is hidden on the storefront. Column height at 1440 px: about 1630 px down to about 1290 px with the demo wig.
 - Fixed: bag drawer items: image no longer overlaps the name, duplicate hidden thumbnail no longer shows, quantity box sized to 112 x 40 px.
 - Fixed: stray green dot above "Add to bag" (empty stock line) is hidden.
+- Added: shop loading feedback: while filters, sorting or paging fetch results the grid dims and a thin progress bar shows at the top (`assets/js/shop.js`, about 1 KB, shop and product archives only; static bar with reduced motion).

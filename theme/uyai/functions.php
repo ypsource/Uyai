@@ -66,6 +66,18 @@ function uyai_enqueue_assets() {
 			)
 		);
 	}
+	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		wp_enqueue_script(
+			'uyai-shop',
+			get_theme_file_uri( 'assets/js/shop.js' ),
+			array(),
+			uyai_asset_ver( 'assets/js/shop.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
 	wp_register_style( 'uyai-hero-slider', get_theme_file_uri( 'assets/css/hero-slider.css' ), array( 'uyai-theme' ), uyai_asset_ver( 'assets/css/hero-slider.css' ) );
 	wp_register_script(
 		'uyai-hero-slider',
