@@ -245,3 +245,13 @@
 }
 .uyai-footer__brand > * { margin: 0; }
 .uyai-footer__brand p { max-width: 280px; line-height: 1.6; }
+
+/* Home: founder note, filter pills (v3) */
+.uyai-monogram { flex: none; width: 64px; height: 64px; margin: 0; border-radius: 50%; background: var(--wp--preset--color--ink); color: var(--wp--preset--color--base); display: flex; align-items: center; justify-content: center; font-family: var(--wp--preset--font-family--serif); font-size: 26px; line-height: 1; }
+.uyai-founder__quote { margin: 0; padding: 0; border: 0; }
+.uyai-founder__quote p { margin: 0; font-family: var(--wp--preset--font-family--serif); font-weight: 300; font-style: italic; font-size: 22px; line-height: 1.4; max-width: none; }
+.uyai-founder__quote cite { display: block; margin-top: 10px; font-style: normal; font-size: 13px; color: var(--wp--preset--color--body-soft); }
+.uyai-filter-pills .wp-block-button__link { min-height: 44px; padding: 0 22px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; align-items: center; }
+.uyai-filter-pills { gap: 10px; }
+.uyai-collection__image { margin: 0; }
+.uyai-collection__image img { width: 100%; }

@@ -313,8 +313,8 @@ body.tax-product_tag .uyai-shop__intro { display: none; }
 }
 
 /* Cards: stock badge over the image, "Collection . Type" line */
-.uyai-shop__products .wp-block-woocommerce-product-template > li { position: relative; }
-.uyai-shop__products .wp-block-woocommerce-product-template > li::before {
+.uyai-shop__products .wp-block-woocommerce-product-template > li, .uyai-home-products .wp-block-woocommerce-product-template > li { position: relative; }
+.uyai-shop__products .wp-block-woocommerce-product-template > li::before, .uyai-home-products .wp-block-woocommerce-product-template > li::before {
 	content: var(--uyai-label-ready, "Ready to ship");
 	position: absolute;
 	left: 12px;
@@ -329,8 +329,8 @@ body.tax-product_tag .uyai-shop__intro { display: none; }
 	padding: 6px 10px;
 	pointer-events: none;
 }
-.uyai-shop__products .wp-block-woocommerce-product-template > li.onbackorder::before { content: var(--uyai-label-mto, "Made to order"); }
-.uyai-shop__products .wp-block-woocommerce-product-template > li.outofstock::before { content: var(--uyai-label-out, "Sold out"); }
+.uyai-shop__products .wp-block-woocommerce-product-template > li.onbackorder::before, .uyai-home-products .wp-block-woocommerce-product-template > li.onbackorder::before { content: var(--uyai-label-mto, "Made to order"); }
+.uyai-shop__products .wp-block-woocommerce-product-template > li.outofstock::before, .uyai-home-products .wp-block-woocommerce-product-template > li.outofstock::before { content: var(--uyai-label-out, "Sold out"); }
 .uyai-card-type { gap: 0; margin-top: 13px; }
 .uyai-card-type > * { margin: 0; }
 .uyai-card-type > * + *::before { content: "\00b7"; margin: 0 0.6em; }

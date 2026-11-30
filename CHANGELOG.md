@@ -65,3 +65,8 @@
 
 ## 0.2.1 - Release
 - Version raised to 0.2.1: includes the product column, bag drawer, stock dot, shop loading feedback and UYAI Help changes listed above.
+
+## 0.2.2 - Homepage v3
+- Changed: homepage composition now follows the revised homepage design: hero copy and links, promise strip, collections (Essentials, Premium), bestsellers with All / Ready to ship links and stock badges, The Glamour Edit, hair care feature, our story with founder note, newsletter (Subscribe is a mailto link: replace it with your email plugin signup).
+- Added: patterns Promise strip, Collections, Hair care feature, Newsletter; Bestsellers pattern replaces Trending. Existing pages keep the old content until the pattern is inserted again (patterns are copied into pages, not live).
+- Deviations: no "From $x" price on collection cards (it would be hard-coded commerce data); All / Ready to ship open the shop instead of filtering in place.

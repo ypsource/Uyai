@@ -7,7 +7,7 @@ WordPress 6.6+ (tested on 7.1.5 only), PHP 7.4+ (tested on 8.3 only), WooCommerc
 
 ## Deploy (staging first)
 1. Take a full backup (files + database); use maintenance mode if the site is live.
-2. On a staging copy: Appearance > Themes > Add New > Upload Theme > `uyai-0.2.1.zip` > Activate.
+2. On a staging copy: Appearance > Themes > Add New > Upload Theme > `uyai-0.2.2.zip` > Activate.
 3. Check home, shop, a product, cart, checkout (test gateway), account, search, 404 and the mobile menu with your real plugins active.
 4. Repeat on production in a quiet period; clear page and CDN caches after activation.
 5. Do not cache cart, checkout or account pages (most cache plugins exclude them by default; confirm).
