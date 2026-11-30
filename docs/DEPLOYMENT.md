@@ -20,3 +20,9 @@ Reactivate the previous theme or re-upload the previous ZIP. Products, orders, c
 
 ## Hosting responsibilities (outside the theme)
 TLS certificates, WordPress/WooCommerce/PHP updates, backups, access control and two-factor admin login, malware and uptime monitoring, caching/CDN configuration, email deliverability.
+
+## Updates from GitHub (optional)
+1. Create a GitHub repository and push this project. A **public** repository is simplest; a private one also works but each site then needs a read-only access token stored in WordPress (never commit it).
+2. Install the free **Git Updater** plugin on the site. Add these lines to the `style.css` header (replace the repository): `GitHub Theme URI: owner/repo` and `Release Asset: true`. Private repository: add the token in Git Updater's settings.
+3. To release: raise `Version` in `theme/uyai/style.css`, update `CHANGELOG.md`, commit, then `git tag v<version>` and `git push origin v<version>`. `.github/workflows/release.yml` builds the ZIP and attaches it to a GitHub release; Git Updater then offers the update under Dashboard > Updates.
+4. The ZIP replaces the theme files; Site Editor customizations stay in the database (see Update above).
