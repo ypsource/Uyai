@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Editorial trio (The Glamour Edit)
+ * Title: Editorial trio (The Evening Edit)
  * Slug: uyai/editorial-trio
  * Categories: uyai-editorial, uyai-promo, featured
  * Keywords: edit, editorial, promo, portrait, campaign
@@ -24,16 +24,16 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"fontSize":"heading-2-lg"} -->
-<h2 class="wp-block-heading has-heading-2-lg-font-size"><?php echo esc_html__( 'The Glamour', 'uyai' ); ?> <em><?php echo esc_html__( 'Edit', 'uyai' ); ?></em></h2>
+<h2 class="wp-block-heading has-heading-2-lg-font-size"><?php echo esc_html__( 'The Evening', 'uyai' ); ?> <em><?php echo esc_html__( 'Edit', 'uyai' ); ?></em></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"typography":{"lineHeight":"1.75"}},"textColor":"light-soft"} -->
-<p class="has-light-soft-color has-text-color" style="line-height:1.75"><?php echo esc_html__( 'A season of volume, shine and movement. Our stylists’ selection of pieces made for evenings that linger.', 'uyai' ); ?></p>
+<p class="has-light-soft-color has-text-color" style="line-height:1.75"><?php echo esc_html__( 'Long, full, high-density wigs made for weddings, dinners and nights you want to be remembered. Hand-finished lace, ready to ship.', 'uyai' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-uyai-outline-light"} -->
-<div class="wp-block-button is-style-uyai-outline-light"><a class="wp-block-button__link wp-element-button" href="/shop/"><?php echo esc_html__( 'Explore the Edit', 'uyai' ); ?></a></div>
+<div class="wp-block-button is-style-uyai-outline-light"><a class="wp-block-button__link wp-element-button" href="/shop/"><?php echo esc_html__( 'Shop the Evening Edit', 'uyai' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->

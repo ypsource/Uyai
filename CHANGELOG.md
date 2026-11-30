@@ -89,3 +89,6 @@
 
 ## 0.2.8 - Top-aligned product photos
 - Changed: --uyai-image-focus is now `center top` (was `center 20%`). Tall full-length photos were losing the top of the hair at a 20% anchor.
+
+## 0.2.9 - The Evening Edit
+- Changed: the editorial trio pattern now reads "The Evening Edit" with occasion-led copy and the button "Shop the Evening Edit". Affects newly inserted patterns only.
