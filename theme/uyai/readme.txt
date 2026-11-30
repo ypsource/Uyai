@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.9
+Stable tag: 0.2.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,9 @@ Block theme (Site Editor, theme.json) with reusable patterns: hero slider, produ
 * Demo images in assets/images are from the design prototype. Their usage rights must be confirmed by the site owner before launch; replace them with your own media.
 
 == Changelog ==
+= 0.2.10 =
+Removes the doubled gap between the Collections and Bestsellers sections.
+
 = 0.2.9 =
 Editorial band reworded as "The Evening Edit" (new pages only; existing pages keep their text).
 

@@ -92,3 +92,6 @@
 
 ## 0.2.9 - The Evening Edit
 - Changed: the editorial trio pattern now reads "The Evening Edit" with occasion-led copy and the button "Shop the Evening Edit". Affects newly inserted patterns only.
+
+## 0.2.10 - Section gap
+- Fixed: the gap between Collections and Bestsellers was two section paddings (280px on desktop); the Bestsellers top padding is now removed after #ranges, matching the design.

@@ -266,3 +266,6 @@
 .uyai-product .flex-control-thumbs img,
 .wc-block-cart-item__image img,
 .wc-block-components-order-summary-item__image > img { object-position: var(--uyai-image-focus); }
+
+/* Homepage: Collections and Bestsellers each had full section padding, doubling the gap. The design uses one. */
+#ranges + .alignfull { padding-top: 0 !important; }
