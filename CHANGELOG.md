@@ -83,3 +83,6 @@
 
 ## 0.2.6 - Collection images
 - Fixed: homepage collection images stayed at their 400px file width because the image link was inline. They now fill the card at 4:5 with object-position center 25%, as in the design.
+
+## 0.2.7 - Product image focus
+- Added: product photos (grids, gallery, thumbnails, cart, checkout) use object-position center 20% via the --uyai-image-focus custom property, so hair is less likely to be cropped at the top.
