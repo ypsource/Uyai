@@ -552,6 +552,8 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 .uyai-product .wc-block-components-product-button__button { width: 100%; min-height: 56px; letter-spacing: 0.18em; font-size: 12px; }
 .uyai-product .wc-block-components-product-button__button.disabled { background-color: var(--wp--preset--color--muted); border-color: var(--wp--preset--color--muted); cursor: not-allowed; opacity: 1; }
 .uyai-product .wc-block-components-product-stock-indicator { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 0 0 14px !important; color: var(--wp--preset--color--ink); }
+/* WooCommerce renders this empty for some variations; without text the dot alone is meaningless. */
+.uyai-product .wc-block-components-product-stock-indicator:empty { display: none; }
 .uyai-product .wc-block-components-product-stock-indicator::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--wp--preset--color--success); flex: none; }
 .uyai-product .wc-block-components-product-stock-indicator--available-on-backorder::before,
 .uyai-product .wc-block-components-product-stock-indicator--out-of-stock::before { background: var(--wp--preset--color--accent); }
