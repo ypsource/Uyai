@@ -102,3 +102,6 @@
 
 ## 0.2.12 - Clickable collection cards
 - Changed: the whole homepage collection card (image and text) links to its category through the card's one link, so saved pages work without editing.
+
+## 0.2.13 - Hero overlay
+- Changed: the "Hero shade" gradient is darker at the bottom (70%), starts higher (30%) and adds a left-side shade, improving hero text contrast. Existing slides pick it up automatically.
