@@ -460,10 +460,11 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 .uyai-product .wp-block-woocommerce-breadcrumbs { font-size: 12px; letter-spacing: 0.1em; color: var(--wp--preset--color--muted); margin: 0 0 28px; }
 .uyai-product__top { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: clamp(32px, 5vw, 88px); align-items: start; }
 .uyai-product__top > * { margin: 0; }
-.uyai-product__buy { display: flex; flex-direction: column; gap: 28px; }
+.uyai-product__buy { display: flex; flex-direction: column; gap: 20px; }
 .uyai-product__buy > * { margin: 0; }
 @media (min-width: 1000px) {
-	.uyai-product__buy { position: sticky; top: 96px; }
+	/* The buy column is the taller one, so the gallery stays in view while it scrolls. */
+	.uyai-product__gallery { position: sticky; top: 96px; }
 }
 .uyai-product__intro { display: flex; flex-direction: column; gap: 14px; }
 .uyai-product__intro > * { margin: 0; }
@@ -538,7 +539,7 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 .uyai-product .wapf-field-container .wapf-field-input { margin: 0; }
 .uyai-product form.wp-block-add-to-cart-with-options { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; margin: 0; }
 .uyai-product form.wp-block-add-to-cart-with-options > * { margin-block: 0; width: 100%; max-width: none; }
-.uyai-product .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute > .wp-block-group { margin: 0 0 28px !important; gap: 12px; }
+.uyai-product .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute > .wp-block-group { margin: 0 0 16px !important; gap: 8px; }
 .uyai-product .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute-name { font-weight: 400; }
 .uyai-product .wapf-field-group .required,
 .uyai-product .wapf-required { color: var(--wp--preset--color--error); }
@@ -578,7 +579,7 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 .uyai-product__accordion { border-top: 1px solid var(--wp--preset--color--line); }
 .uyai-product__accordion > * { margin: 0; }
 .uyai-product__accordion .wp-block-details { border-bottom: 1px solid var(--wp--preset--color--line); padding: 0; }
-.uyai-product__accordion .wp-block-details summary { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 20px 0; cursor: pointer; min-height: 44px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.uyai-product__accordion .wp-block-details summary { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 12px 0; cursor: pointer; min-height: 44px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .uyai-product__accordion .wp-block-details summary::-webkit-details-marker { display: none; }
 .uyai-product__accordion .wp-block-details summary::after { content: "+"; font-size: 18px; letter-spacing: 0; }
 .uyai-product__accordion .wp-block-details[open] summary::after { content: "\2212"; }
@@ -618,10 +619,12 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 .uyai-product__details .tabs li { opacity: 1 !important; }
 
 /* Add-on fields from Flexible Product Fields (Cap size, Colour): option pills */
-.uyai-product .fpf-fields { display: flex; flex-direction: column; gap: 28px; margin: 0 0 28px; }
+.uyai-product .fpf-fields { display: flex; flex-direction: column; gap: 16px; margin: 0 0 16px; }
 .uyai-product .fpf-field { margin: 0; }
+/* Admin-only "Save product config" helper: not shown on the storefront, so it never lengthens the column. */
+.uyai-product .fpf-fields-config-wrapper { display: none; }
 .uyai-product .fpf-field fieldset { border: 0; padding: 0; margin: 0; display: block; }
-.uyai-product .fpf-field legend { float: left; width: 100%; padding: 0; margin: 0 0 12px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 400; }
+.uyai-product .fpf-field legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 400; }
 .uyai-product .fpf-field legend abbr { text-decoration: none; color: var(--wp--preset--color--muted); }
 .uyai-product .fpf-fields .fpf-field fieldset label {
 	position: relative;
@@ -632,8 +635,8 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 	justify-content: center;
 	min-width: 76px;
 	min-height: 48px;
-	padding: 6px 20px;
-	margin: 0 10px 10px 0;
+	padding: 6px 18px;
+	margin: 0 8px 0 0;
 	border: 1px solid var(--wp--preset--color--ink);
 	font-size: 13px;
 	letter-spacing: 0.08em;

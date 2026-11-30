@@ -55,3 +55,6 @@
 - Added: `assets/js/product.js` (about 2 KB, product pages only); free-shipping bar now also works on pages without the cart data store.
 - Changed: "Add to cart" reads "Add to bag" on the front end.
 - Dev: `dev/tools/seed-variable.js` builds the 36-variation demo wig and its add-ons.
+
+## 0.2.0-dev - Product page: shorter buy column (unreleased)
+- Changed: tighter spacing in the product buy column (options, add-on pills, accordion rows) and "About this piece" closed by default; the gallery, not the buy column, is now sticky on wide screens. The admin-only "Save product config" helper of Flexible Product Fields is hidden on the storefront. Column height at 1440 px: about 1630 px down to about 1290 px with the demo wig.
