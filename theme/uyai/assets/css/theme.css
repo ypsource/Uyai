@@ -272,3 +272,9 @@
 
 /* An empty trailing paragraph left by the editor shows as a thin strip above the footer. */
 .wp-block-post-content > p:empty:last-child { display: none; }
+
+/* Homepage collection cards: the whole card (image included) is clickable through the card's one link. */
+.uyai-collection { position: relative; }
+.uyai-collection .uyai-collection__body { position: static; }
+.uyai-collection a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.uyai-collection:has(a:focus-visible) { outline: 2px solid var(--wp--preset--color--ink); outline-offset: -2px; }

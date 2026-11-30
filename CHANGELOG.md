@@ -99,3 +99,6 @@
 ## 0.2.11 - Footer
 - Fixed: an empty trailing paragraph on a page left a thin strip above the footer; it is now hidden.
 - Added: "Website by Coble Studios" link in the footer legal line.
+
+## 0.2.12 - Clickable collection cards
+- Changed: the whole homepage collection card (image and text) links to its category through the card's one link, so saved pages work without editing.
