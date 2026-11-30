@@ -269,3 +269,6 @@
 
 /* Homepage: Collections and Bestsellers each had full section padding, doubling the gap. The design uses one. */
 #ranges + .alignfull { padding-top: 0 !important; }
+
+/* An empty trailing paragraph left by the editor shows as a thin strip above the footer. */
+.wp-block-post-content > p:empty:last-child { display: none; }

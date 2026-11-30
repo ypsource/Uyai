@@ -95,3 +95,7 @@
 
 ## 0.2.10 - Section gap
 - Fixed: the gap between Collections and Bestsellers was two section paddings (280px on desktop); the Bestsellers top padding is now removed after #ranges, matching the design.
+
+## 0.2.11 - Footer
+- Fixed: an empty trailing paragraph on a page left a thin strip above the footer; it is now hidden.
+- Added: "Website by Coble Studios" link in the footer legal line.
