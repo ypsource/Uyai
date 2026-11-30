@@ -80,3 +80,6 @@
 
 ## 0.2.5 - Button fix
 - Fixed: link-style buttons rendered as solid dark rectangles and light buttons showed a permanent tan fill. The button variation rules in theme.css used the `background` shorthand, which reset the hover-sweep settings (repeat, size, position) from motion.css. They now set only `background-color`. Found on the live site by reading computed styles; verified by an audit of every button (no gradient with wrong size or repeat).
+
+## 0.2.6 - Collection images
+- Fixed: homepage collection images stayed at their 400px file width because the image link was inline. They now fill the card at 4:5 with object-position center 25%, as in the design.

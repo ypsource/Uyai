@@ -255,4 +255,6 @@
 .uyai-filter-pills .wp-block-button__link { min-height: 44px; padding: 0 22px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; align-items: center; }
 .uyai-filter-pills { gap: 10px; }
 .uyai-collection__image { margin: 0; }
-.uyai-collection__image img { width: 100%; }
+.uyai-collection__image { overflow: hidden; }
+.uyai-collection__image a { display: block; }
+.uyai-collection__image img { display: block; width: 100%; height: auto; max-width: none; object-position: center 25%; }
