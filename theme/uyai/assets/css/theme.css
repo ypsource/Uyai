@@ -130,24 +130,24 @@
 
 /* Button variations */
 .wp-block-button.is-style-uyai-light .wp-block-button__link {
-	background: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--ink);
 }
-.wp-block-button.is-style-uyai-light .wp-block-button__link:hover { background: var(--wp--preset--color--light); color: var(--wp--preset--color--ink); }
+.wp-block-button.is-style-uyai-light .wp-block-button__link:hover { background-color: var(--wp--preset--color--light); color: var(--wp--preset--color--ink); }
 .wp-block-button.is-style-uyai-outline-light .wp-block-button__link {
-	background: transparent;
+	background-color: transparent;
 	color: var(--wp--preset--color--base);
 	border: 1px solid var(--wp--preset--color--base);
 }
-.wp-block-button.is-style-uyai-outline-light .wp-block-button__link:hover { background: var(--wp--preset--color--base); color: var(--wp--preset--color--ink); }
+.wp-block-button.is-style-uyai-outline-light .wp-block-button__link:hover { background-color: var(--wp--preset--color--base); color: var(--wp--preset--color--ink); }
 .wp-block-button.is-style-uyai-link .wp-block-button__link {
-	background: transparent;
+	background-color: transparent;
 	color: inherit;
 	padding: 0 0 6px;
 	border-bottom: 1px solid currentColor;
 	letter-spacing: var(--wp--custom--letter-spacing--label);
 }
-.wp-block-button.is-style-uyai-link .wp-block-button__link:hover { background: transparent; color: var(--wp--preset--color--accent); }
+.wp-block-button.is-style-uyai-link .wp-block-button__link:hover { background-color: transparent; color: var(--wp--preset--color--accent); }
 .wp-block-button__link { min-height: 48px; display: inline-flex; align-items: center; }
 .wp-block-button.is-style-uyai-link .wp-block-button__link { min-height: 0; }
 

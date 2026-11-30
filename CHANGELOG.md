@@ -77,3 +77,6 @@
 
 ## 0.2.4 - Pattern validity
 - Fixed: patterns showed "Block contains unexpected or invalid content / Attempt recovery" in the editor (hero slider covers, collections headings, FAQ details, brand story). Every pattern is now rebuilt from its block attributes and verified to parse back with no invalid block (dev/tools/normalise.js does this check). Founder monogram is now a CSS-drawn group.
+
+## 0.2.5 - Button fix
+- Fixed: link-style buttons rendered as solid dark rectangles and light buttons showed a permanent tan fill. The button variation rules in theme.css used the `background` shorthand, which reset the hover-sweep settings (repeat, size, position) from motion.css. They now set only `background-color`. Found on the live site by reading computed styles; verified by an audit of every button (no gradient with wrong size or repeat).

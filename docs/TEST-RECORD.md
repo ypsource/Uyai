@@ -180,7 +180,7 @@ Not verified: keyboard-only walk through the page, variation images, out-of-stoc
 | No horizontal overflow at 320 px on home, shop, product, cart and checkout; none at 390 on product and cart; 2000 px home, shop, product fine | Pass |
 | axe-core after fixes: home and shop 0 theme findings; product page only WooCommerce-owned findings left (drawer focus while closed, variation selector role structure) | Pass |
 | Footer updated to the v3 homepage (tagline, Shop, Help, Maison, Talk to us, legal links) | Pass |
-| Package `dist/uyai-0.2.4.zip` (61 files, SHA-256 `04687c22d5f13c62733bc2458e2b6af1439c61cb0e6c085d3bd456d002f5e0a7`) | Built |
+| Package `dist/uyai-0.2.5.zip` (61 files, SHA-256 `d4a8c82f3b464ee57c22404dd2c4bdb79da11aaeea83cd53b341af5eebcbce24`) | Built |
 | Clean install of the 0.2.0 ZIP (built before the last CSS-only contrast fixes) into a fresh WordPress + WooCommerce: theme active, home, shop, cart, checkout and account 200, missing page 404, new assets served, no theme entries in the debug log | Pass |
 Not run for 0.2.0: Theme Check plugin (last run on 0.1.1), logged-in template validity on the clean install, full keyboard and screen-reader pass, Lighthouse, real PHP/MySQL host, real payment gateway, WooPayments, Playwright-style visual diff against the new reference pages (the Shop, Product, Cart and Checkout designs were compared by eye and by measured layout formulas only).
 
