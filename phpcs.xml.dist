@@ -2,6 +2,7 @@
 <ruleset name="UYAI theme">
 	<description>WordPress coding standards, docs and PHP 7.4+ compatibility for the UYAI theme.</description>
 	<file>theme/uyai</file>
+	<file>plugin/uyai-updater</file>
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>
 	<rule ref="WordPress-Extra"/>
@@ -13,6 +14,7 @@
 		<properties>
 			<property name="text_domain" type="array">
 				<element value="uyai"/>
+				<element value="uyai-updater"/>
 			</property>
 		</properties>
 	</rule>

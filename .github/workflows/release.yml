@@ -30,6 +30,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "dist/uyai-${GITHUB_REF_NAME#v}.zip" \
+          gh release create "$GITHUB_REF_NAME" "dist/uyai-${GITHUB_REF_NAME#v}.zip" dist/uyai-updater-*.zip \
             --title "UYAI ${GITHUB_REF_NAME#v}" \
             --notes "Install: Appearance > Themes > Add New > Upload Theme, then Replace current. See CHANGELOG.md."

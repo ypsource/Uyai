@@ -15,3 +15,13 @@ with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         if f.is_file() and f.name not in skip and not f.name.endswith((".map", ".log", ".zip")):
             z.write(f, "uyai/" + f.relative_to(theme).as_posix())
 print(zpath, zpath.stat().st_size)
+
+# Companion updater plugin (separate ZIP, installed under Plugins).
+plug = root / "plugin" / "uyai-updater"
+pver = re.search(r"^\s*\*\s*Version:\s*(\S+)", (plug / "uyai-updater.php").read_text(encoding="utf8"), re.M).group(1)
+ppath = out / f"uyai-updater-{pver}.zip"
+with zipfile.ZipFile(ppath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    for f in sorted(plug.rglob("*")):
+        if f.is_file() and f.name not in skip:
+            z.write(f, "uyai-updater/" + f.relative_to(plug).as_posix())
+print(ppath, ppath.stat().st_size)

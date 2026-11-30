@@ -70,3 +70,7 @@
 - Changed: homepage composition now follows the revised homepage design: hero copy and links, promise strip, collections (Essentials, Premium), bestsellers with All / Ready to ship links and stock badges, The Glamour Edit, hair care feature, our story with founder note, newsletter (Subscribe is a mailto link: replace it with your email plugin signup).
 - Added: patterns Promise strip, Collections, Hair care feature, Newsletter; Bestsellers pattern replaces Trending. Existing pages keep the old content until the pattern is inserted again (patterns are copied into pages, not live).
 - Deviations: no "From $x" price on collection cards (it would be hard-coded commerce data); All / Ready to ship open the shop instead of filtering in place.
+
+## 0.2.3 - Updater
+- Added: companion plugin UYAI Theme Updater (`plugin/uyai-updater`, 1.0.0) that offers theme updates from the public GitHub releases in Dashboard > Updates. Replaces Git Updater.
+- Changed: removed the Git Updater header lines from `style.css`; the release workflow also attaches the plugin ZIP; `phpcs.xml.dist` covers the plugin.
