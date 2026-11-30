@@ -607,7 +607,16 @@ body.woocommerce-cart .wp-block-woocommerce-product-collection .wp-block-post-ti
 .wc-block-components-drawer__screen-overlay { background: rgba(43, 38, 34, 0.35); }
 .wc-block-mini-cart__drawer .wc-block-components-drawer { width: min(440px, 100vw); }
 .uyai-shipbar--drawer { margin: 0 0 8px; }
-.wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__image { width: 88px; padding-right: 16px; }
+.wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-items__row { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding: 16px 0; }
+.wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-item__image { width: 88px; padding: 0; grid-column: 1; grid-row: 1; }
+.wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-item__product { grid-column: 2; grid-row: 1; padding: 0; min-width: 0; }
+.wp-block-woocommerce-mini-cart-contents table.wc-block-cart-items .wc-block-cart-item__total { grid-column: 3; grid-row: 1; padding: 0; }
+.wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__quantity { margin-top: 10px; }
+.wp-block-woocommerce-mini-cart-contents .wc-block-components-quantity-selector { width: 112px; height: 40px; min-width: 0; }
+.wp-block-woocommerce-mini-cart-contents .wc-block-components-quantity-selector input.wc-block-components-quantity-selector__input[type] { min-width: 0 !important; width: auto !important; flex: 1 1 auto; height: 100% !important; padding: 0 !important; margin: 0 !important; border: 0 !important; font-size: 14px; text-align: center; box-sizing: border-box; }
+.wp-block-woocommerce-mini-cart-contents .wc-block-components-quantity-selector__button { height: 100%; }
+/* Our img display rule must not undo the hidden attribute WooCommerce sets on the duplicate thumbnail. */
+.wc-block-cart-item__image img[hidden] { display: none; }
 .wp-block-woocommerce-mini-cart-contents .wc-block-cart-item__image img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; }
 .wp-block-woocommerce-mini-cart-contents .wc-block-mini-cart__footer { padding-top: 20px; }
 .wp-block-woocommerce-mini-cart-contents .wc-block-components-totals-item__label { text-transform: none; letter-spacing: 0; font-size: 15px; }
