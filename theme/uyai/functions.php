@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UYAI_VERSION', '0.2.14' );
+define( 'UYAI_VERSION', '0.2.15' );
 
 if ( is_admin() ) {
 	require_once get_theme_file_path( 'inc/admin-help.php' );

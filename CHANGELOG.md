@@ -108,3 +108,6 @@
 
 ## 0.2.14 - Tagline
 - Added: "The Art of Beautiful Hair™" as the first hero slide eyebrow (new pages only) and above the footer description (footer template part).
+
+## 0.2.15 - Updater check link
+- Added: UYAI Theme Updater 1.1.0 adds a "Check for updates now" link on the Plugins screen. It clears the update caches, checks GitHub immediately and shows whether the theme is up to date, an update is available, or GitHub could not be read. Install the 1.1.0 ZIP over the old plugin to get it.

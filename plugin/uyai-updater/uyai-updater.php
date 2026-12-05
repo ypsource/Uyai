@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       UYAI Theme Updater
  * Description:       Offers new versions of the UYAI theme in Dashboard > Updates, read from the theme's public GitHub releases. No account or token needed.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -118,6 +118,65 @@ function uyai_updater_force_check() {
 }
 add_action( 'load-update-core.php', 'uyai_updater_force_check' );
 add_action( 'load-themes.php', 'uyai_updater_force_check' );
+
+/**
+ * Add a "Check for updates now" link to the plugin's row on the Plugins screen.
+ *
+ * @param string[] $links Existing action links.
+ * @return string[]
+ */
+function uyai_updater_action_links( $links ) {
+	if ( current_user_can( 'update_themes' ) ) {
+		$url = wp_nonce_url( admin_url( 'plugins.php?uyai_updater_check=1' ), 'uyai_updater_check' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates now', 'uyai-updater' ) . '</a>' );
+	}
+	return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'uyai_updater_action_links' );
+
+/**
+ * Handle the link: clear the caches, ask WordPress to check again, then show the Updates screen.
+ */
+function uyai_updater_manual_check() {
+	if ( ! isset( $_GET['uyai_updater_check'], $_GET['_wpnonce'] ) || ! current_user_can( 'update_themes' ) ) {
+		return;
+	}
+	check_admin_referer( 'uyai_updater_check' );
+
+	delete_site_transient( UYAI_UPDATER_CACHE );
+	delete_site_transient( 'update_themes' );
+	wp_update_themes();
+
+	wp_safe_redirect( add_query_arg( 'uyai_updater_checked', '1', self_admin_url( 'update-core.php' ) ) );
+	exit;
+}
+add_action( 'admin_init', 'uyai_updater_manual_check' );
+
+/**
+ * After a manual check, say what GitHub reported.
+ */
+function uyai_updater_checked_notice() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only; the check itself was nonce-verified before the redirect.
+	if ( ! isset( $_GET['uyai_updater_checked'] ) || ! current_user_can( 'update_themes' ) ) {
+		return;
+	}
+	$release   = uyai_updater_latest();
+	$installed = wp_get_theme( UYAI_UPDATER_THEME )->get( 'Version' );
+	if ( ! $release ) {
+		$class = 'notice notice-warning';
+		$text  = __( 'UYAI Theme Updater could not read the latest release from GitHub. It will try again in about an hour, or click "Check for updates now" on the Plugins screen.', 'uyai-updater' );
+	} elseif ( $installed && version_compare( $release['version'], $installed, '>' ) ) {
+		$class = 'notice notice-info';
+		/* translators: 1: latest version, 2: installed version. */
+		$text = sprintf( __( 'UYAI %1$s is available (you have %2$s). Update it from the Themes list below.', 'uyai-updater' ), $release['version'], $installed );
+	} else {
+		$class = 'notice notice-success';
+		/* translators: %s: installed version. */
+		$text = sprintf( __( 'UYAI is up to date (%s).', 'uyai-updater' ), $installed ? $installed : $release['version'] );
+	}
+	printf( '<div class="%1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $text ) );
+}
+add_action( 'admin_notices', 'uyai_updater_checked_notice' );
 
 /**
  * After the theme is updated, drop the cached release.
