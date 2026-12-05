@@ -13,7 +13,7 @@
 <!-- wp:group {"align":"full","className":"is-style-uyai-hero-slider","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull is-style-uyai-hero-slider"><!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/hero-1.webp' ) ); ?>","focalPoint":{"x":0.5,"y":0.3},"gradient":"hero-shade","contentPosition":"bottom left","className":"is-light","layout":{"type":"constrained"}} -->
 <div class="wp-block-cover has-custom-content-position is-position-bottom-left is-light"><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/hero-1.webp' ) ); ?>" style="object-position:50% 30%" data-object-fit="cover" data-object-position="50% 30%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient has-hero-shade-gradient-background"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"className":"is-style-uyai-eyebrow","textColor":"light-soft","fontSize":"eyebrow"} -->
-<p class="is-style-uyai-eyebrow has-light-soft-color has-text-color has-eyebrow-font-size"><?php echo esc_html__( 'Human hair, hand-finished', 'uyai' ); ?></p>
+<p class="is-style-uyai-eyebrow has-light-soft-color has-text-color has-eyebrow-font-size"><?php echo esc_html__( 'The Art of Beautiful Hair™', 'uyai' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"textColor":"light","fontSize":"heading-1"} -->

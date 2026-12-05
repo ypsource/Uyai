@@ -105,3 +105,6 @@
 
 ## 0.2.13 - Hero overlay
 - Changed: the "Hero shade" gradient is darker at the bottom (70%), starts higher (30%) and adds a left-side shade, improving hero text contrast. Existing slides pick it up automatically.
+
+## 0.2.14 - Tagline
+- Added: "The Art of Beautiful Hair™" as the first hero slide eyebrow (new pages only) and above the footer description (footer template part).
