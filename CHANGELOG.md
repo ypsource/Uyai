@@ -111,3 +111,6 @@
 
 ## 0.2.15 - Updater check link
 - Added: UYAI Theme Updater 1.1.0 adds a "Check for updates now" link on the Plugins screen. It clears the update caches, checks GitHub immediately and shows whether the theme is up to date, an update is available, or GitHub could not be read. Install the 1.1.0 ZIP over the old plugin to get it.
+
+## 0.2.16 - Newsletter card
+- Changed: newsletter pattern is now a light card (UyaiByKoko, Become a Uyai Gem., invitation copy, tagline) with a [mailpoet_form id="1"] slot and matching form styles. Requires the free MailPoet plugin and a form with ID 1; applies to newly inserted patterns only.

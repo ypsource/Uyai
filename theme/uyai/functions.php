@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * UYAI theme bootstrap. Presentation only: no business data, no commerce logic.
  *
@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UYAI_VERSION', '0.2.15' );
+define( 'UYAI_VERSION', '0.2.16' );
 
 if ( is_admin() ) {
 	require_once get_theme_file_path( 'inc/admin-help.php' );
@@ -128,7 +128,7 @@ function uyai_stock_wording( $translation, $text, $domain ) {
 	if ( 'Add to cart' === $text ) {
 		return __( 'Add to bag', 'uyai' );
 	}
-	if ( 'You may be interested in…' === $text ) {
+	if ( 'You may be interested inâ€¦' === $text ) {
 		return __( 'Finish the look', 'uyai' );
 	}
 	return $translation;
