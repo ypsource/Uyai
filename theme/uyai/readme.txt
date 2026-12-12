@@ -1,8 +1,8 @@
-﻿=== UYAI ===
+=== UYAI ===
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.16
+Stable tag: 0.2.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,9 @@ Block theme (Site Editor, theme.json) with reusable patterns: hero slider, produ
 * Demo images in assets/images are from the design prototype. Their usage rights must be confirmed by the site owner before launch; replace them with your own media.
 
 == Changelog ==
+= 0.2.17 =
+Removes the Website by Coble Studios credit from the footer. Fixes a text-encoding fault in 0.2.16 (update from 0.2.16 recommended).
+
 = 0.2.16 =
 Newsletter section redesigned as a card with the Become a Uyai Gem copy and a MailPoet form slot (shortcode, needs the free MailPoet plugin). New pages only.
 
@@ -24,7 +27,7 @@ Newsletter section redesigned as a card with the Become a Uyai Gem copy and a Ma
 No theme changes. Ships UYAI Theme Updater 1.1.0 (adds a "Check for updates now" link).
 
 = 0.2.14 =
-Adds the tagline "The Art of Beautiful Hairâ„¢" to the first hero slide and the footer.
+Adds the tagline "The Art of Beautiful Hair™" to the first hero slide and the footer.
 
 = 0.2.13 =
 Stronger hero overlay so the hero text is easier to read.

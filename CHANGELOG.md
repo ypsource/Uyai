@@ -114,3 +114,7 @@
 
 ## 0.2.16 - Newsletter card
 - Changed: newsletter pattern is now a light card (UyaiByKoko, Become a Uyai Gem., invitation copy, tagline) with a [mailpoet_form id="1"] slot and matching form styles. Requires the free MailPoet plugin and a form with ID 1; applies to newly inserted patterns only.
+
+## 0.2.17 - Footer credit removed, encoding fix
+- Removed: "Website by Coble Studios" from the footer template part.
+- Fixed: 0.2.16 shipped functions.php and style.css with a byte-order mark and a corrupted ellipsis (breaking the "Finish the look" wording). Both restored.
